@@ -590,8 +590,8 @@
   </style>
 </head>
 <body>
-<!-- BARRA DE NAVEGACIÓN SUPERIOR FIJA TMS PBTA -->
-<style>
+<!-- BARRA DE NAVEGACIÓN SUPERIOR FIJA TMS PBTA (ADAPTABLE A MÓVIL) -->
+<style id="tms-fixed-nav-styles">
   .tms-fixed-nav {
     position: fixed;
     top: 0;
@@ -605,10 +605,18 @@
     justify-content: center;
     gap: 6px;
     padding: 6px 12px;
-    flex-wrap: wrap;
     z-index: 1500;
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
     font-family: 'Inter', sans-serif;
+  }
+
+  .tms-fixed-nav-links {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    flex-wrap: wrap;
+    width: 100%;
   }
 
   .tms-fixed-nav a {
@@ -627,12 +635,65 @@
     color: #38bdf8;
   }
 
-  /* Espacio superior para que la barra fija no tape el inicio de cada página */
+  .tms-mobile-tab-btn {
+    display: none;
+    width: 100%;
+    background: #1e293b;
+    color: #f8fafc;
+    border: 1px solid #334155;
+    border-radius: 6px;
+    padding: 7px 12px;
+    font-family: 'Inter', sans-serif;
+    font-size: 0.82rem;
+    font-weight: 700;
+    align-items: center;
+    justify-content: space-between;
+    cursor: pointer;
+  }
+
+  .tms-mobile-tab-btn:hover {
+    border-color: #38bdf8;
+    color: #38bdf8;
+  }
+
+  /* Modo desplegable / pestaña activado en entorno móvil o pantalla estrecha */
+  .tms-fixed-nav.is-mobile-env {
+    flex-direction: column;
+    align-items: stretch;
+    padding: 6px 10px;
+    gap: 0;
+  }
+
+  .tms-fixed-nav.is-mobile-env .tms-mobile-tab-btn {
+    display: flex;
+  }
+
+  .tms-fixed-nav.is-mobile-env .tms-fixed-nav-links {
+    display: none;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 4px;
+    padding-top: 8px;
+    margin-top: 6px;
+    border-top: 1px solid #334155;
+    max-height: 70vh;
+    overflow-y: auto;
+  }
+
+  .tms-fixed-nav.is-mobile-env.is-open .tms-fixed-nav-links {
+    display: flex;
+  }
+
+  .tms-fixed-nav.is-mobile-env a {
+    padding: 9px 12px;
+    font-size: 0.85rem;
+    background: rgba(30, 41, 59, 0.55);
+  }
+
   body {
     padding-top: 56px !important;
   }
 
-  /* Ajuste en cronicas.html para que la barra lateral no quede pegada arriba del todo */
   .sidebar {
     top: 60px !important;
   }
@@ -647,15 +708,81 @@
   }
 </style>
 
-<nav class="tms-fixed-nav" aria-label="Navegación principal del sitio">
-  <a href="index.html">Página principal</a>
-  <a href="manual.html">Manual de reglas</a>
-  <a href="pj.html">Hoja de personaje</a>
-  <a href="pnj.html">Fichas de PNJ</a>
-  <a href="herramientas.html">Herramientas del Director</a>
-  <a href="cronicas.html">Lista de crónicas</a>
-  <a href="mapas.html">Generador de mapas</a>
+<nav class="tms-fixed-nav" id="tmsFixedNav" aria-label="Navegación principal del sitio">
+  <button
+    type="button"
+    class="tms-mobile-tab-btn"
+    id="tmsMobileTabBtn"
+    aria-expanded="false"
+    aria-controls="tmsFixedNavLinks"
+    onclick="tmsToggleMobileNav()"
+  >
+    <span>☰ Menú de navegación</span>
+    <span id="tmsMobileTabArrow">▼</span>
+  </button>
+
+  <div class="tms-fixed-nav-links" id="tmsFixedNavLinks">
+    <a href="index.html" onclick="tmsCloseMobileNav()">Página principal</a>
+    <a href="manual.html" onclick="tmsCloseMobileNav()">Manual de reglas</a>
+    <a href="pj.html" onclick="tmsCloseMobileNav()">Hoja de personaje</a>
+    <a href="pnj.html" onclick="tmsCloseMobileNav()">Fichas de PNJ</a>
+    <a href="herramientas.html" onclick="tmsCloseMobileNav()">Herramientas del Director</a>
+    <a href="cronicas.html" onclick="tmsCloseMobileNav()">Lista de crónicas</a>
+    <a href="mapas.html" onclick="tmsCloseMobileNav()">Generador de mapas</a>
+  </div>
 </nav>
+
+<script>
+  (function () {
+    const nav = document.getElementById('tmsFixedNav');
+    const btn = document.getElementById('tmsMobileTabBtn');
+    const arrow = document.getElementById('tmsMobileTabArrow');
+
+    function isMobileEnvironment() {
+      const smallViewport = window.matchMedia('(max-width: 820px)').matches;
+      const coarsePointer = window.matchMedia('(pointer: coarse)').matches;
+      const mobileUA = /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent);
+      return smallViewport || (coarsePointer && window.innerWidth <= 1024) || (mobileUA && window.innerWidth <= 1024);
+    }
+
+    function setOpenState(open) {
+      if (!nav || !btn || !arrow) return;
+      nav.classList.toggle('is-open', Boolean(open));
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      arrow.textContent = open ? '▲' : '▼';
+    }
+
+    function syncMobileMode() {
+      if (!nav) return;
+      const mobile = isMobileEnvironment();
+      nav.classList.toggle('is-mobile-env', mobile);
+      if (!mobile) {
+        setOpenState(false);
+      }
+    }
+
+    window.tmsToggleMobileNav = function () {
+      if (!nav) return;
+      setOpenState(!nav.classList.contains('is-open'));
+    };
+
+    window.tmsCloseMobileNav = function () {
+      setOpenState(false);
+    };
+
+    document.addEventListener('click', function (event) {
+      if (!nav || !nav.classList.contains('is-mobile-env') || !nav.classList.contains('is-open')) return;
+      if (!nav.contains(event.target)) {
+        setOpenState(false);
+      }
+    });
+
+    window.addEventListener('resize', syncMobileMode);
+    window.addEventListener('orientationchange', syncMobileMode);
+    syncMobileMode();
+  })();
+</script>
+
 
   <!-- MODAL FLOTANTE DE CONFIRMACIÓN PARA NUEVA FICHA / MAPA -->
   <div id="newMapConfirmModal" onclick="closeNewMapConfirmModal(event)">
