@@ -148,6 +148,14 @@
       background: #334155;
     }
 
+    button.btn-image-viewer {
+      background: #7c3aed;
+    }
+
+    button.btn-image-viewer:hover {
+      background: #6d28d9;
+    }
+
     /* --- MODALES FLOTANTES DE CONFIRMACIÓN Y RENOMBRADO --- */
     #newSheetConfirmModal,
     #driveDeleteConfirmModal,
@@ -330,6 +338,7 @@
       gap: 8px;
       font-size: 0.75rem;
       color: #cbd5e1;
+      flex-wrap: wrap;
     }
 
     .drive-explorer-list {
@@ -358,6 +367,16 @@
     .drive-file-item:hover {
       border-color: #38bdf8;
       background: #172554;
+    }
+
+    .drive-file-thumb {
+      width: 44px;
+      height: 44px;
+      object-fit: cover;
+      border-radius: 4px;
+      border: 1px solid #334155;
+      background: #1e293b;
+      flex-shrink: 0;
     }
 
     .drive-file-name {
@@ -437,6 +456,123 @@
       padding: 24px 12px;
       color: #94a3b8;
       font-size: 0.84rem;
+    }
+
+    /* --- VISUALIZADOR FLOTANTE Y MOVIBLE COMPARTIDO (TMS PBTA / IMAGENES) --- */
+    #sharedImageViewerModal {
+      position: fixed;
+      top: 76px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 460px;
+      max-width: calc(100vw - 24px);
+      background: #1e293b;
+      color: #f8fafc;
+      border-radius: 10px;
+      box-shadow: 0 18px 46px rgba(0, 0, 0, 0.55);
+      border: 1.5px solid #a78bfa;
+      z-index: 1120;
+      display: none;
+      flex-direction: column;
+      overflow: hidden;
+      font-family: 'Inter', sans-serif;
+      user-select: none;
+    }
+
+    .viewer-modal-header {
+      background: #0f172a;
+      padding: 10px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      cursor: grab;
+      border-bottom: 1px solid #334155;
+      touch-action: none;
+    }
+
+    .viewer-modal-header:active { cursor: grabbing; }
+
+    .viewer-modal-header span {
+      font-family: 'Cinzel', serif;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: #c4b5fd;
+      letter-spacing: 0.04em;
+    }
+
+    .viewer-modal-body {
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      max-height: calc(100vh - 120px);
+      overflow-y: auto;
+    }
+
+    .viewer-toolbar {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      justify-content: space-between;
+    }
+
+    .viewer-toolbar button {
+      padding: 6px 10px;
+      font-size: 0.75rem;
+      flex: 1 1 auto;
+      justify-content: center;
+    }
+
+    .viewer-stage {
+      background: #0f172a;
+      border: 1px solid #334155;
+      border-radius: 8px;
+      min-height: 230px;
+      max-height: 55vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 10px;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .viewer-stage img {
+      max-width: 100%;
+      max-height: 50vh;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      border-radius: 4px;
+      display: none;
+    }
+
+    .viewer-empty {
+      color: #94a3b8;
+      font-size: 0.82rem;
+      text-align: center;
+      line-height: 1.45;
+      padding: 12px;
+    }
+
+    .viewer-caption-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.72rem;
+      color: #cbd5e1;
+      background: rgba(15, 23, 42, 0.55);
+      padding: 6px 10px;
+      border-radius: 6px;
+      border: 1px dashed #334155;
+      flex-wrap: wrap;
+    }
+
+    .viewer-file-title {
+      font-weight: 600;
+      color: #f8fafc;
+      word-break: break-word;
     }
 
     .sheet-container {
@@ -1301,7 +1437,7 @@
 
     @media print {
       body { background: white; padding: 0; }
-      .action-bar, #floatingToolbar, #floatingDiceLauncher, #diceWidgetModal, #conceptRandomizerModal, #geminiPromptOverlay, #driveExplorerModal, #newSheetConfirmModal, #driveDeleteConfirmModal, #driveRenameModal, .concept-random-btn, .concept-sheet-actions { display: none !important; }
+      .action-bar, #floatingToolbar, #floatingDiceLauncher, #diceWidgetModal, #conceptRandomizerModal, #geminiPromptOverlay, #driveExplorerModal, #sharedImageViewerModal, #newSheetConfirmModal, #driveDeleteConfirmModal, #driveRenameModal, .concept-random-btn, .concept-sheet-actions { display: none !important; }
       .sheet-container { box-shadow: none; border: none; width: 100%; max-width: 100%; padding: 0; }
       .editable:focus { background: transparent; border-color: transparent; }
     }
@@ -1427,11 +1563,11 @@
     </div>
   </div>
 
-  <!-- VENTANA FLOTANTE DE EXPLORADOR DE GOOGLE DRIVE (SUBCARPETA PJ) -->
+  <!-- VENTANA FLOTANTE DE EXPLORADOR DE GOOGLE DRIVE (SUBCARPETA PJ / IMAGENES) -->
   <div id="driveExplorerModal" onclick="closeDriveExplorer(event)">
     <div class="drive-explorer-card" onclick="event.stopPropagation()">
       <div class="drive-explorer-header">
-        <span>EXPLORADOR DRIVE · TMS PBTA / PJ</span>
+        <span id="driveExplorerTitle">EXPLORADOR DRIVE · TMS PBTA / PJ</span>
         <button type="button" class="concept-modal-close" onclick="closeDriveExplorer(event)" title="Cerrar">×</button>
       </div>
       <div class="drive-explorer-subbar" id="driveExplorerSubbar">
@@ -1440,6 +1576,35 @@
       </div>
       <div class="drive-explorer-list" id="driveExplorerList">
         <div class="drive-empty-state">Pulsa «Cargar / Gestionar fichas» para listar los personajes en Drive.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- VENTANA FLOTANTE Y MOVIBLE DEL VISUALIZADOR COMPARTIDO (TMS PBTA / IMAGENES) -->
+  <div id="sharedImageViewerModal">
+    <div class="viewer-modal-header" id="imageViewerHeader">
+      <span>VISUALIZADOR COMPARTIDO · TMS PBTA / IMAGENES</span>
+      <button type="button" class="concept-modal-close" onclick="closeSharedImageViewer(event)" title="Cerrar">×</button>
+    </div>
+    <div class="viewer-modal-body">
+      <input type="file" id="sharedImageUploadInput" accept="image/*" style="display: none;" onchange="handleSharedImageUpload(event)">
+      <div class="viewer-toolbar">
+        <button type="button" style="background: #0284c7;" onclick="triggerSharedImageUpload()">📤 Subir imagen</button>
+        <button type="button" style="background: #0f766e;" onclick="openImagesDriveExplorer()">📁 Explorar archivos</button>
+        <button type="button" style="background: #475569;" onclick="syncSharedImageFromDrive(true)">🔄 Actualizar</button>
+      </div>
+
+      <div class="viewer-stage" id="sharedViewerStage">
+        <div class="viewer-empty" id="sharedViewerEmpty">
+          No hay ninguna imagen cargada en el visualizador.<br>
+          Sube una imagen o abre <strong>Explorar archivos</strong> en <strong>TMS PBTA / IMAGENES</strong>.
+        </div>
+        <img id="sharedViewerImg" src="" alt="Imagen compartida">
+      </div>
+
+      <div class="viewer-caption-bar">
+        <span class="viewer-file-title" id="sharedViewerFileName">Sin imagen activa</span>
+        <span id="sharedViewerMeta">Esperando sincronización</span>
       </div>
     </div>
   </div>
@@ -1621,6 +1786,7 @@
       </div>
     </div>
     <div class="btn-group">
+      <button type="button" class="btn-image-viewer" onclick="toggleSharedImageViewer(event)">🖼️ Mostrar imagen</button>
       <button type="button" class="btn-new-sheet" onclick="openNewSheetConfirmModal()">🆕 Nueva ficha</button>
       <button type="button" class="btn-drive-save" onclick="savePjToDrive()">☁️ Guardar online</button>
       <button type="button" class="btn-drive-load" onclick="openPjDriveExplorer('manage')">📥 Cargar / Gestionar fichas</button>
@@ -2034,16 +2200,20 @@
     let snapshotDamageHealth = null;
     let snapshotHealingHealth = null;
 
-    // --- CONFIGURACIÓN Y ESTADO DE GOOGLE DRIVE (TMS PBTA / PJ) ---
+    // --- CONFIGURACIÓN Y ESTADO DE GOOGLE DRIVE (TMS PBTA / PJ & IMAGENES) ---
     const DRIVE_CONFIG = {
       clientId: '3720906139-udra1unbra3vjpuogv200hgipur8dcrv.apps.googleusercontent.com',
       rootFolderId: '',
       rootFolderName: 'TMS PBTA',
       subFolderName: 'PJ',
+      imagesFolderName: 'IMAGENES',
+      activeViewerStateFileName: 'active_viewer.json',
       scope: 'https://www.googleapis.com/auth/drive.file'
     };
 
     const DRIVE_META_STORAGE_KEY = 'pbta_pj_drive_link_v1';
+    const SHARED_VIEWER_STORAGE_KEY = 'tms_pbta_shared_viewer_state_v1';
+    const SHARED_VIEWER_CHANNEL_NAME = 'tms_pbta_shared_viewer_channel';
 
     let driveAccessToken = null;
     let driveTokenExpiresAt = 0;
@@ -2053,6 +2223,8 @@
 
     let cachedRootFolderId = DRIVE_CONFIG.rootFolderId || null;
     let cachedPjFolderId = null;
+    let cachedImagesFolderId = null;
+    let cachedActiveViewerStateFileId = null;
 
     let linkedDriveFile = {
       fileId: null,
@@ -2062,7 +2234,18 @@
 
     let pendingRenameDriveFile = null;
     let pendingDeleteDriveFile = null;
-    let driveExplorerMode = 'manage';
+    let driveExplorerMode = 'manage'; // 'manage' | 'images'
+
+    let activeViewerState = {
+      fileId: null,
+      fileName: null,
+      updatedAt: null,
+      updatedBy: null
+    };
+    let currentViewerObjectUrl = null;
+    let viewerThumbObjectUrls = [];
+    let isLoadingSharedImage = false;
+    let sharedViewerChannel = null;
 
     let localAutoSaveTimer = null;
     let driveAutoSaveTimer = null;
@@ -2101,7 +2284,9 @@
           fileName: linkedDriveFile.fileName,
           autoSync: linkedDriveFile.autoSync,
           cachedRootFolderId,
-          cachedPjFolderId
+          cachedPjFolderId,
+          cachedImagesFolderId,
+          cachedActiveViewerStateFileId
         }));
       } catch (e) {}
     }
@@ -2123,6 +2308,12 @@
         }
         if (parsed.cachedPjFolderId) {
           cachedPjFolderId = parsed.cachedPjFolderId;
+        }
+        if (parsed.cachedImagesFolderId) {
+          cachedImagesFolderId = parsed.cachedImagesFolderId;
+        }
+        if (parsed.cachedActiveViewerStateFileId) {
+          cachedActiveViewerStateFileId = parsed.cachedActiveViewerStateFileId;
         }
       } catch (e) {}
       updateDriveStatusSummary();
@@ -2241,6 +2432,16 @@
       return String(str).replace(/\\/g, '\\\\').replace(/'/g, "\\'");
     }
 
+    async function ensureRootFolderId() {
+      if (!cachedRootFolderId) {
+        cachedRootFolderId = DRIVE_CONFIG.rootFolderId
+          ? DRIVE_CONFIG.rootFolderId.trim()
+          : await findOrCreateFolder(DRIVE_CONFIG.rootFolderName, null);
+        saveDriveLinkMeta();
+      }
+      return cachedRootFolderId;
+    }
+
     async function findOrCreateFolder(name, parentId = null) {
       const parentClause = parentId
         ? `'${escapeDriveQuery(parentId)}' in parents`
@@ -2276,14 +2477,20 @@
       if (cachedPjFolderId) {
         return cachedPjFolderId;
       }
-      if (!cachedRootFolderId) {
-        cachedRootFolderId = DRIVE_CONFIG.rootFolderId
-          ? DRIVE_CONFIG.rootFolderId.trim()
-          : await findOrCreateFolder(DRIVE_CONFIG.rootFolderName, null);
-      }
-      cachedPjFolderId = await findOrCreateFolder(DRIVE_CONFIG.subFolderName, cachedRootFolderId);
+      const rootId = await ensureRootFolderId();
+      cachedPjFolderId = await findOrCreateFolder(DRIVE_CONFIG.subFolderName, rootId);
       saveDriveLinkMeta();
       return cachedPjFolderId;
+    }
+
+    async function getImagesSubfolderId() {
+      if (cachedImagesFolderId) {
+        return cachedImagesFolderId;
+      }
+      const rootId = await ensureRootFolderId();
+      cachedImagesFolderId = await findOrCreateFolder(DRIVE_CONFIG.imagesFolderName, rootId);
+      saveDriveLinkMeta();
+      return cachedImagesFolderId;
     }
 
     function getCharacterPlainName() {
@@ -2372,6 +2579,355 @@
       return res.json();
     }
 
+    async function uploadBinaryFileToDrive(file, folderId) {
+      const safeName = (file.name || 'imagen').replace(/[\\/:*?"<>|]+/g, '_').trim() || 'imagen';
+      const uniqueName = await getUniqueDriveFileName(folderId, safeName);
+      const mimeType = file.type || 'application/octet-stream';
+      const arrayBuffer = await file.arrayBuffer();
+      const binaryPart = new Uint8Array(arrayBuffer);
+
+      const boundary = 'pbta_img_boundary_' + Date.now();
+      const metadataPart = {
+        name: uniqueName,
+        mimeType,
+        parents: [folderId]
+      };
+
+      const encoder = new TextEncoder();
+      const headerBytes = encoder.encode(
+        `--${boundary}\r\n` +
+        `Content-Type: application/json; charset=UTF-8\r\n\r\n` +
+        `${JSON.stringify(metadataPart)}\r\n` +
+        `--${boundary}\r\n` +
+        `Content-Type: ${mimeType}\r\n\r\n`
+      );
+      const footerBytes = encoder.encode(`\r\n--${boundary}--`);
+
+      const body = new Uint8Array(headerBytes.length + binaryPart.length + footerBytes.length);
+      body.set(headerBytes, 0);
+      body.set(binaryPart, headerBytes.length);
+      body.set(footerBytes, headerBytes.length + binaryPart.length);
+
+      const res = await driveFetch(
+        'https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart&fields=id,name,mimeType,modifiedTime,size',
+        {
+          method: 'POST',
+          headers: {
+            'Content-Type': `multipart/related; boundary=${boundary}`
+          },
+          body
+        }
+      );
+      return res.json();
+    }
+
+    // --- VISUALIZADOR COMPARTIDO (TMS PBTA / IMAGENES) ---
+    function setViewerMetaText(text) {
+      const metaEl = document.getElementById('sharedViewerMeta');
+      if (metaEl) metaEl.textContent = text;
+    }
+
+    function clearViewerThumbUrls() {
+      viewerThumbObjectUrls.forEach((url) => {
+        try { URL.revokeObjectURL(url); } catch (e) {}
+      });
+      viewerThumbObjectUrls = [];
+    }
+
+    function setViewerDisplay(objectUrl, fileName, metaText) {
+      const imgEl = document.getElementById('sharedViewerImg');
+      const emptyEl = document.getElementById('sharedViewerEmpty');
+      const nameEl = document.getElementById('sharedViewerFileName');
+
+      if (currentViewerObjectUrl && currentViewerObjectUrl !== objectUrl) {
+        try { URL.revokeObjectURL(currentViewerObjectUrl); } catch (e) {}
+        currentViewerObjectUrl = null;
+      }
+
+      if (objectUrl) {
+        currentViewerObjectUrl = objectUrl;
+        if (imgEl) {
+          imgEl.src = objectUrl;
+          imgEl.style.display = 'block';
+        }
+        if (emptyEl) emptyEl.style.display = 'none';
+      } else {
+        if (imgEl) {
+          imgEl.src = '';
+          imgEl.style.display = 'none';
+        }
+        if (emptyEl) emptyEl.style.display = 'block';
+      }
+
+      if (nameEl) {
+        nameEl.textContent = fileName || 'Sin imagen activa';
+      }
+      if (metaText !== undefined) {
+        setViewerMetaText(metaText);
+      }
+    }
+
+    function saveSharedViewerLocalState(stateObj) {
+      try {
+        getStorage().setItem(SHARED_VIEWER_STORAGE_KEY, JSON.stringify(stateObj));
+      } catch (e) {}
+      try {
+        if (!sharedViewerChannel && 'BroadcastChannel' in window) {
+          sharedViewerChannel = new BroadcastChannel(SHARED_VIEWER_CHANNEL_NAME);
+          sharedViewerChannel.onmessage = (ev) => {
+            if (ev && ev.data && ev.data.type === 'viewer_state_updated' && ev.data.state) {
+              applySharedViewerState(ev.data.state, false);
+            }
+          };
+        }
+        if (sharedViewerChannel) {
+          sharedViewerChannel.postMessage({ type: 'viewer_state_updated', state: stateObj });
+        }
+      } catch (e) {}
+    }
+
+    function loadSharedViewerLocalState() {
+      try {
+        const raw = getStorage().getItem(SHARED_VIEWER_STORAGE_KEY);
+        if (!raw) return null;
+        return JSON.parse(raw);
+      } catch (e) {
+        return null;
+      }
+    }
+
+    async function persistSharedViewerStateToDrive(stateObj) {
+      try {
+        await ensureDriveAuth(false);
+        const imagesFolderId = await getImagesSubfolderId();
+
+        if (!cachedActiveViewerStateFileId) {
+          const q = encodeURIComponent(
+            `name = '${escapeDriveQuery(DRIVE_CONFIG.activeViewerStateFileName)}' and '${escapeDriveQuery(imagesFolderId)}' in parents and trashed = false`
+          );
+          const listRes = await driveFetch(`https://www.googleapis.com/drive/v3/files?q=${q}&fields=files(id,name)&pageSize=5`);
+          const listData = await listRes.json();
+          if (listData.files && listData.files.length > 0) {
+            cachedActiveViewerStateFileId = listData.files[0].id;
+          }
+        }
+
+        const uploaded = await uploadJsonToDriveFile(
+          cachedActiveViewerStateFileId,
+          DRIVE_CONFIG.activeViewerStateFileName,
+          imagesFolderId,
+          stateObj
+        );
+        cachedActiveViewerStateFileId = uploaded.id;
+        saveDriveLinkMeta();
+      } catch (err) {
+        console.warn('No se pudo guardar active_viewer.json en Drive:', err);
+      }
+    }
+
+    async function fetchSharedViewerStateFromDrive() {
+      await ensureDriveAuth(false);
+      const imagesFolderId = await getImagesSubfolderId();
+
+      if (cachedActiveViewerStateFileId) {
+        try {
+          const res = await driveFetch(`https://www.googleapis.com/drive/v3/files/${encodeURIComponent(cachedActiveViewerStateFileId)}?alt=media`);
+          return await res.json();
+        } catch (err) {
+          cachedActiveViewerStateFileId = null;
+          saveDriveLinkMeta();
+        }
+      }
+
+      const q = encodeURIComponent(
+        `name = '${escapeDriveQuery(DRIVE_CONFIG.activeViewerStateFileName)}' and '${escapeDriveQuery(imagesFolderId)}' in parents and trashed = false`
+      );
+      const listRes = await driveFetch(`https://www.googleapis.com/drive/v3/files?q=${q}&fields=files(id,name)&pageSize=5`);
+      const listData = await listRes.json();
+      if (!listData.files || listData.files.length === 0) {
+        return null;
+      }
+
+      cachedActiveViewerStateFileId = listData.files[0].id;
+      saveDriveLinkMeta();
+      const res = await driveFetch(`https://www.googleapis.com/drive/v3/files/${encodeURIComponent(cachedActiveViewerStateFileId)}?alt=media`);
+      return await res.json();
+    }
+
+    async function loadDriveImageIntoViewer(fileId, fileName, stateMeta = null) {
+      if (!fileId) {
+        setViewerDisplay(null, 'Sin imagen activa', 'Carpeta: TMS PBTA / IMAGENES');
+        return;
+      }
+
+      if (isLoadingSharedImage) return;
+      isLoadingSharedImage = true;
+      setViewerMetaText('Descargando imagen desde Drive...');
+
+      try {
+        await ensureDriveAuth(false);
+        const res = await driveFetch(`https://www.googleapis.com/drive/v3/files/${encodeURIComponent(fileId)}?alt=media`);
+        const blob = await res.blob();
+        const objUrl = URL.createObjectURL(blob);
+
+        const who = stateMeta && stateMeta.updatedBy ? ` · Por ${stateMeta.updatedBy}` : '';
+        const when = stateMeta && stateMeta.updatedAt
+          ? ` · ${new Date(stateMeta.updatedAt).toLocaleTimeString('es-ES', { hour: '2-digit', minute: '2-digit' })}`
+          : '';
+
+        setViewerDisplay(objUrl, fileName || 'imagen', `TMS PBTA / IMAGENES${who}${when}`);
+      } catch (err) {
+        console.error('Error al cargar imagen en el visualizador:', err);
+        setViewerDisplay(null, fileName || 'Error al cargar', `Error: ${err.message || err}`);
+      } finally {
+        isLoadingSharedImage = false;
+      }
+    }
+
+    async function applySharedViewerState(newState, forceReloadImage = false) {
+      if (!newState || typeof newState !== 'object') return;
+      const changed =
+        newState.fileId !== activeViewerState.fileId ||
+        newState.fileName !== activeViewerState.fileName ||
+        newState.updatedAt !== activeViewerState.updatedAt;
+
+      activeViewerState = {
+        fileId: newState.fileId || null,
+        fileName: newState.fileName || null,
+        updatedAt: newState.updatedAt || null,
+        updatedBy: newState.updatedBy || null
+      };
+      saveSharedViewerLocalState(activeViewerState);
+
+      if (!activeViewerState.fileId) {
+        setViewerDisplay(null, 'Sin imagen activa', 'Carpeta: TMS PBTA / IMAGENES');
+        return;
+      }
+
+      if (changed || forceReloadImage || !currentViewerObjectUrl) {
+        await loadDriveImageIntoViewer(activeViewerState.fileId, activeViewerState.fileName, activeViewerState);
+      }
+    }
+
+    async function setActiveSharedImage(fileId, fileName, syncDrive = true) {
+      const nextState = {
+        fileId: fileId || null,
+        fileName: fileName || null,
+        updatedAt: new Date().toISOString(),
+        updatedBy: getCharacterPlainName()
+      };
+      await applySharedViewerState(nextState, true);
+      if (syncDrive) {
+        await persistSharedViewerStateToDrive(nextState);
+      }
+    }
+
+    async function syncSharedImageFromDrive(showErrorAlert = false) {
+      try {
+        setViewerMetaText('Sincronizando con TMS PBTA / IMAGENES...');
+        const remoteState = await fetchSharedViewerStateFromDrive();
+        if (remoteState && remoteState.fileId) {
+          await applySharedViewerState(remoteState, true);
+        } else {
+          const localState = loadSharedViewerLocalState();
+          if (localState && localState.fileId) {
+            await applySharedViewerState(localState, true);
+          } else {
+            setViewerDisplay(null, 'Sin imagen activa', 'Carpeta: TMS PBTA / IMAGENES');
+          }
+        }
+      } catch (err) {
+        console.error('Error al sincronizar visualizador:', err);
+        const localState = loadSharedViewerLocalState();
+        if (localState && localState.fileId && !currentViewerObjectUrl) {
+          await applySharedViewerState(localState, true);
+        } else {
+          setViewerMetaText('Sin conexión con Drive');
+        }
+        if (showErrorAlert) {
+          alert('No se pudo sincronizar el visualizador con Drive: ' + (err.message || err));
+        }
+      }
+    }
+
+    async function toggleSharedImageViewer(event) {
+      if (event) event.stopPropagation();
+      const modal = document.getElementById('sharedImageViewerModal');
+      if (!modal) return;
+      if (modal.dataset.moved === 'true') {
+        modal.dataset.moved = 'false';
+        return;
+      }
+
+      const willOpen = modal.style.display !== 'flex';
+      modal.style.display = willOpen ? 'flex' : 'none';
+
+      if (willOpen) {
+        const localState = loadSharedViewerLocalState();
+        if (localState && localState.fileId && (!activeViewerState.fileId || !currentViewerObjectUrl)) {
+          await applySharedViewerState(localState, true);
+        }
+        await syncSharedImageFromDrive(false);
+      }
+    }
+
+    function closeSharedImageViewer(event) {
+      if (event) event.stopPropagation();
+      const modal = document.getElementById('sharedImageViewerModal');
+      if (modal) {
+        modal.style.display = 'none';
+        modal.dataset.moved = 'false';
+      }
+    }
+
+    function triggerSharedImageUpload() {
+      const input = document.getElementById('sharedImageUploadInput');
+      if (input) {
+        input.value = '';
+        input.click();
+      }
+    }
+
+    async function handleSharedImageUpload(event) {
+      const file = event && event.target && event.target.files ? event.target.files[0] : null;
+      if (!file) return;
+
+      if (!file.type || !file.type.startsWith('image/')) {
+        alert('Selecciona un archivo de imagen válido.');
+        return;
+      }
+
+      const viewerModal = document.getElementById('sharedImageViewerModal');
+      if (viewerModal && viewerModal.style.display !== 'flex') {
+        viewerModal.style.display = 'flex';
+      }
+
+      try {
+        setDriveStatus('syncing', 'Subiendo imagen...', file.name);
+        setViewerMetaText(`Subiendo "${file.name}" a TMS PBTA / IMAGENES...`);
+        await ensureDriveAuth(false);
+        const imagesFolderId = await getImagesSubfolderId();
+        const uploaded = await uploadBinaryFileToDrive(file, imagesFolderId);
+
+        updateDriveStatusSummary(`Imagen subida: ${uploaded.name}`);
+        await setActiveSharedImage(uploaded.id, uploaded.name, true);
+
+        const explorerModal = document.getElementById('driveExplorerModal');
+        if (explorerModal && explorerModal.style.display === 'flex' && driveExplorerMode === 'images') {
+          await refreshDriveExplorerList();
+        }
+      } catch (err) {
+        console.error('Error al subir imagen a Drive:', err);
+        setDriveStatus('error', 'Error al subir imagen', err.message || 'No se pudo subir la imagen');
+        setViewerMetaText('Error al subir imagen');
+        alert('No se pudo subir la imagen a Google Drive: ' + (err.message || err));
+      }
+    }
+
+    async function openImagesDriveExplorer() {
+      await openPjDriveExplorer('images');
+    }
+
     async function flushDriveAutoSave(isManualSave = false) {
       if (!linkedDriveFile.fileId && !isManualSave) return;
 
@@ -2455,11 +3011,21 @@
 
     async function openPjDriveExplorer(mode = 'manage') {
       driveExplorerMode = mode;
+      const isImagesMode = mode === 'images';
       const modal = document.getElementById('driveExplorerModal');
       const listEl = document.getElementById('driveExplorerList');
       const pathEl = document.getElementById('driveExplorerPath');
+      const titleEl = document.getElementById('driveExplorerTitle');
+
+      if (titleEl) {
+        titleEl.textContent = isImagesMode
+          ? 'EXPLORADOR DRIVE · TMS PBTA / IMAGENES'
+          : 'EXPLORADOR DRIVE · TMS PBTA / PJ';
+      }
       if (pathEl) {
-        pathEl.textContent = 'Carpeta: TMS PBTA / PJ · Cargar, ✏️ renombrar o ✕ borrar';
+        pathEl.textContent = isImagesMode
+          ? 'Carpeta: TMS PBTA / IMAGENES · Ver, ✏️ renombrar o ✕ borrar'
+          : 'Carpeta: TMS PBTA / PJ · Cargar, ✏️ renombrar o ✕ borrar';
       }
 
       if (listEl) {
@@ -2482,20 +3048,24 @@
 
     function closeDriveExplorer(event) {
       if (event) event.stopPropagation();
+      clearViewerThumbUrls();
       const modal = document.getElementById('driveExplorerModal');
       if (modal) {
         modal.style.display = 'none';
       }
     }
 
-    function normalizeRenamedJsonName(rawName, originalName) {
+    function normalizeRenamedFileName(rawName, originalName, preserveExtension = true) {
       let clean = String(rawName || '').trim();
       if (!clean) return '';
       clean = clean.replace(/[\\/:*?"<>|]+/g, '_').trim();
       if (!clean) return '';
-      const hadJson = String(originalName || '').toLowerCase().endsWith('.json');
-      if (hadJson && !clean.toLowerCase().endsWith('.json')) {
-        clean += '.json';
+      if (preserveExtension) {
+        const dotIdx = String(originalName || '').lastIndexOf('.');
+        const origExt = dotIdx > 0 ? String(originalName).slice(dotIdx) : '';
+        if (origExt && !clean.toLowerCase().endsWith(origExt.toLowerCase())) {
+          clean += origExt;
+        }
       }
       return clean;
     }
@@ -2516,7 +3086,7 @@
         inputEl.value = fileName;
         inputEl.focus();
         const dotIdx = fileName.lastIndexOf('.');
-        if (dotIdx > 0 && fileName.toLowerCase().endsWith('.json')) {
+        if (dotIdx > 0) {
           inputEl.setSelectionRange(0, dotIdx);
         } else {
           inputEl.select();
@@ -2547,7 +3117,7 @@
       if (!pendingRenameDriveFile) return;
       const { fileId, fileName } = pendingRenameDriveFile;
       const inputEl = document.getElementById('driveRenameInput');
-      const finalName = normalizeRenamedJsonName(inputEl ? inputEl.value : '', fileName);
+      const finalName = normalizeRenamedFileName(inputEl ? inputEl.value : '', fileName, true);
 
       if (!finalName) {
         alert('Escribe un nombre válido para el archivo.');
@@ -2577,6 +3147,16 @@
         if (linkedDriveFile.fileId === fileId) {
           linkedDriveFile.fileName = savedName;
           saveDriveLinkMeta();
+        }
+
+        if (activeViewerState.fileId === fileId) {
+          activeViewerState.fileName = savedName;
+          activeViewerState.updatedAt = new Date().toISOString();
+          activeViewerState.updatedBy = getCharacterPlainName();
+          saveSharedViewerLocalState(activeViewerState);
+          await persistSharedViewerStateToDrive(activeViewerState);
+          const nameEl = document.getElementById('sharedViewerFileName');
+          if (nameEl) nameEl.textContent = savedName;
         }
 
         const hora = new Date().toLocaleTimeString('es-ES', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
@@ -2635,6 +3215,18 @@
           saveDriveLinkMeta();
         }
 
+        if (activeViewerState.fileId === fileId) {
+          activeViewerState = {
+            fileId: null,
+            fileName: null,
+            updatedAt: new Date().toISOString(),
+            updatedBy: getCharacterPlainName()
+          };
+          saveSharedViewerLocalState(activeViewerState);
+          await persistSharedViewerStateToDrive(activeViewerState);
+          setViewerDisplay(null, 'Sin imagen activa', 'La imagen activa fue eliminada de Drive');
+        }
+
         const hora = new Date().toLocaleTimeString('es-ES', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
         updateDriveStatusSummary(`Borrado ${fileName} (${hora})`);
         await refreshDriveExplorerList();
@@ -2647,11 +3239,106 @@
 
     async function refreshDriveExplorerList() {
       const listEl = document.getElementById('driveExplorerList');
+      const isImagesMode = driveExplorerMode === 'images';
+      clearViewerThumbUrls();
+
       if (listEl) {
-        listEl.innerHTML = '<div class="drive-empty-state">Conectando con Google Drive y cargando archivos de PJ...</div>';
+        listEl.innerHTML = isImagesMode
+          ? '<div class="drive-empty-state">Conectando con Google Drive y cargando imágenes de TMS PBTA / IMAGENES...</div>'
+          : '<div class="drive-empty-state">Conectando con Google Drive y cargando archivos de PJ...</div>';
       }
 
       try {
+        if (isImagesMode) {
+          const imagesFolderId = await getImagesSubfolderId();
+          const q = encodeURIComponent(`'${escapeDriveQuery(imagesFolderId)}' in parents and trashed = false`);
+          const fields = encodeURIComponent('files(id,name,modifiedTime,mimeType)');
+          const res = await driveFetch(`https://www.googleapis.com/drive/v3/files?q=${q}&fields=${fields}&orderBy=modifiedTime%20desc&pageSize=100`);
+          const data = await res.json();
+
+          const files = (data.files || []).filter((f) =>
+            f.name !== DRIVE_CONFIG.activeViewerStateFileName &&
+            ((f.mimeType && f.mimeType.startsWith('image/')) || /\.(png|jpe?g|gif|webp|bmp|svg)$/i.test(f.name))
+          );
+
+          if (!listEl) return;
+          if (files.length === 0) {
+            listEl.innerHTML = '<div class="drive-empty-state">No hay imágenes en <strong>TMS PBTA / IMAGENES</strong> todavía. Pulsa «Subir imagen» para añadir una.</div>';
+            return;
+          }
+
+          listEl.innerHTML = '';
+          files.forEach((file) => {
+            const itemBtn = document.createElement('button');
+            itemBtn.type = 'button';
+            itemBtn.className = 'drive-file-item';
+            itemBtn.onclick = () => selectImageFromDriveExplorer(file.id, file.name);
+
+            const thumbImg = document.createElement('img');
+            thumbImg.className = 'drive-file-thumb';
+            thumbImg.alt = file.name;
+            itemBtn.appendChild(thumbImg);
+
+            (async () => {
+              try {
+                const imgRes = await driveFetch(`https://www.googleapis.com/drive/v3/files/${encodeURIComponent(file.id)}?alt=media`);
+                const blob = await imgRes.blob();
+                const thumbUrl = URL.createObjectURL(blob);
+                viewerThumbObjectUrls.push(thumbUrl);
+                if (thumbImg.isConnected) {
+                  thumbImg.src = thumbUrl;
+                }
+              } catch (e) {}
+            })();
+
+            const infoDiv = document.createElement('div');
+            infoDiv.style.flex = '1';
+            const nameDiv = document.createElement('div');
+            nameDiv.className = 'drive-file-name';
+            nameDiv.textContent = file.name;
+
+            const metaDiv = document.createElement('div');
+            metaDiv.className = 'drive-file-meta';
+            const fechaText = file.modifiedTime
+              ? new Date(file.modifiedTime).toLocaleString('es-ES')
+              : 'Sin fecha';
+            metaDiv.textContent = `Actualizado: ${fechaText}`;
+
+            infoDiv.appendChild(nameDiv);
+            infoDiv.appendChild(metaDiv);
+
+            const actionsDiv = document.createElement('div');
+            actionsDiv.className = 'drive-file-actions';
+
+            const tagSpan = document.createElement('span');
+            tagSpan.className = 'drive-file-load-tag';
+            tagSpan.textContent = 'Ver';
+
+            const renameBtn = document.createElement('button');
+            renameBtn.type = 'button';
+            renameBtn.className = 'drive-file-rename-btn';
+            renameBtn.title = `Renombrar ${file.name} en Drive`;
+            renameBtn.textContent = '✏️';
+            renameBtn.onclick = (ev) => openDriveRenameModal(file.id, file.name, ev);
+
+            const delBtn = document.createElement('button');
+            delBtn.type = 'button';
+            delBtn.className = 'drive-file-delete-btn';
+            delBtn.title = `Borrar ${file.name} de Drive`;
+            delBtn.textContent = '✕';
+            delBtn.onclick = (ev) => openDriveDeleteConfirmModal(file.id, file.name, ev);
+
+            actionsDiv.appendChild(tagSpan);
+            actionsDiv.appendChild(renameBtn);
+            actionsDiv.appendChild(delBtn);
+
+            itemBtn.appendChild(infoDiv);
+            itemBtn.appendChild(actionsDiv);
+            listEl.appendChild(itemBtn);
+          });
+          return;
+        }
+
         setDriveStatus('syncing', 'Consultando Drive...', 'Buscando JSON en TMS PBTA / PJ');
         const pjFolderId = await getPjSubfolderId();
         const q = encodeURIComponent(`'${escapeDriveQuery(pjFolderId)}' in parents and trashed = false`);
@@ -2723,12 +3410,21 @@
           listEl.appendChild(itemBtn);
         });
       } catch (err) {
-        console.error('Error al listar PJ en Drive:', err);
-        setDriveStatus('error', 'Error en Drive', err.message || 'No se pudo listar PJ');
+        console.error('Error al listar en Drive:', err);
+        setDriveStatus('error', 'Error en Drive', err.message || 'No se pudo listar la carpeta');
         if (listEl) {
-          listEl.innerHTML = `<div class="drive-empty-state">Error al cargar la carpeta PJ: ${err.message || err}</div>`;
+          listEl.innerHTML = `<div class="drive-empty-state">Error al cargar la carpeta: ${err.message || err}</div>`;
         }
       }
+    }
+
+    async function selectImageFromDriveExplorer(fileId, fileName) {
+      closeDriveExplorer();
+      const viewerModal = document.getElementById('sharedImageViewerModal');
+      if (viewerModal && viewerModal.style.display !== 'flex') {
+        viewerModal.style.display = 'flex';
+      }
+      await setActiveSharedImage(fileId, fileName, true);
     }
 
     async function selectPjFromDriveExplorer(fileId, fileName) {
@@ -3787,12 +4483,24 @@
     const modalHeader = document.getElementById('diceModalHeader');
     const conceptModal = document.getElementById('conceptRandomizerModal');
     const conceptModalHeader = document.getElementById('conceptModalHeader');
+    const imageViewerModal = document.getElementById('sharedImageViewerModal');
+    const imageViewerHeader = document.getElementById('imageViewerHeader');
 
     makeDraggable(launcher, launcher);
     makeDraggable(modalBox, modalHeader);
     makeDraggable(conceptModal, conceptModalHeader);
+    makeDraggable(imageViewerModal, imageViewerHeader);
 
     launcher.addEventListener('click', toggleDiceWidget);
+
+    window.addEventListener('storage', (ev) => {
+      if (ev && ev.key === SHARED_VIEWER_STORAGE_KEY && ev.newValue) {
+        try {
+          const parsed = JSON.parse(ev.newValue);
+          applySharedViewerState(parsed, false);
+        } catch (e) {}
+      }
+    });
 
     // --- SELECCIÓN Y EDICIÓN ---
     document.addEventListener('selectionchange', () => {
@@ -4113,6 +4821,20 @@
     function initPjSheet() {
       loadAutoSave(true);
       loadDriveLinkMeta();
+      const localViewer = loadSharedViewerLocalState();
+      if (localViewer && localViewer.fileId) {
+        activeViewerState = {
+          fileId: localViewer.fileId,
+          fileName: localViewer.fileName || null,
+          updatedAt: localViewer.updatedAt || null,
+          updatedBy: localViewer.updatedBy || null
+        };
+        const nameEl = document.getElementById('sharedViewerFileName');
+        if (nameEl && activeViewerState.fileName) {
+          nameEl.textContent = activeViewerState.fileName;
+        }
+        setViewerMetaText('Listo para cargar al abrir el visualizador');
+      }
     }
 
     if (document.readyState === 'loading') {
