@@ -293,6 +293,13 @@
     }
     .gm-buttons button:hover, .gm-buttons label.btn-top:hover { background: #475569; }
 
+    .gm-buttons button.btn-show-img {
+      background: #7c3aed;
+    }
+    .gm-buttons button.btn-show-img:hover {
+      background: #6d28d9;
+    }
+
     .gm-buttons button.btn-drive {
       background: #0f766e;
     }
@@ -826,6 +833,56 @@
       font-family: 'Inter', sans-serif;
       box-shadow: 0 10px 25px rgba(0,0,0,0.5);
     }
+    .modal-box.image-viewer-box {
+      max-width: 780px;
+      max-height: 88vh;
+      padding: 0;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      text-align: left;
+    }
+    .image-viewer-body {
+      padding: 16px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      flex: 1;
+    }
+    .image-viewer-controls {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .image-viewer-controls input[type="text"] {
+      flex: 1;
+      min-width: 220px;
+      margin-bottom: 0;
+    }
+    .image-preview-stage {
+      background: #0f172a;
+      border: 1px solid #334155;
+      border-radius: var(--radius);
+      padding: 12px;
+      min-height: 240px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+    .image-preview-stage img {
+      max-width: 100%;
+      max-height: 56vh;
+      object-fit: contain;
+      border-radius: 4px;
+      display: none;
+    }
+    .image-preview-empty {
+      color: #94a3b8;
+      font-size: 0.84rem;
+    }
     .modal-box.explorer-box {
       max-width: 540px;
       max-height: 82vh;
@@ -1246,6 +1303,34 @@
 
   </div>
 
+  <!-- MODAL VISOR DE IMAGEN DEL DIRECTOR -->
+  <div class="modal-overlay" id="modalShowImage" onclick="handleBackdropClose(event, 'modalShowImage')">
+    <div class="modal-box image-viewer-box" onclick="event.stopPropagation()">
+      <div class="explorer-header">
+        <h3>🖼️ MOSTRAR IMAGEN</h3>
+        <button class="btn-modal-cancel" style="padding: 4px 9px; font-size: 0.78rem;" onclick="closeModal('modalShowImage')">✕</button>
+      </div>
+      <div class="image-viewer-body">
+        <div class="image-viewer-controls">
+          <input type="text" id="directorImageUrlInput" placeholder="Pega una URL de imagen o elige un archivo..." onkeydown="handleDirectorImageUrlKeydown(event)">
+          <button type="button" class="btn-modal-primary" onclick="applyDirectorImageUrl()">Mostrar URL</button>
+          <label class="btn-modal-cancel" style="padding: 8px 12px; cursor: pointer; display: inline-flex; align-items: center; gap: 4px;">
+            📁 Subir imagen
+            <input type="file" id="directorImageFileInput" accept="image/*" style="display:none;" onchange="handleDirectorImageFile(event)">
+          </label>
+          <button type="button" class="btn-modal-cancel" id="btnOpenDirectorImageTab" onclick="openDirectorImageInNewTab()" style="display:none;">↗ Abrir</button>
+          <button type="button" class="btn-modal-confirm" id="btnClearDirectorImage" onclick="clearDirectorImage()" style="display:none;">Limpiar</button>
+        </div>
+        <div class="image-preview-stage">
+          <img id="directorImagePreview" alt="Imagen mostrada por el Director">
+          <div id="directorImageEmpty" class="image-preview-empty">
+            Pega el enlace de una ilustración, pista o mapa y pulsa <strong>Mostrar URL</strong>, o sube una imagen desde tu equipo.
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- MODAL FLOTANTE DE CONFIRMACIÓN -->
   <div class="modal-overlay" id="confirmModal" onclick="handleBackdropClose(event, 'confirmModal')">
     <div class="modal-box" onclick="event.stopPropagation()">
@@ -1364,6 +1449,7 @@
           📂 Cargar Todo
           <input type="file" id="importMasterJson" accept=".json" style="display:none;" onchange="importAllMasterData(event)">
         </label>
+        <button class="btn-show-img" onclick="openShowImageModal()">🖼️ Mostrar imagen</button>
         <button onclick="window.print()">🖨️ Imprimir Todo</button>
         <button onclick="exportActiveJson()" id="btnExportJson" style="display:none;">💾 Guardar Ficha Activa</button>
       </div>
@@ -1482,6 +1568,9 @@
       gm_notas_generales: ""
     };
 
+    let currentDirectorImageSrc = "";
+    let currentDirectorImageUrl = "";
+
     // Variables de dados y snapshots para congelar tiradas activas
     let d4Values = [null, null];
     let currentRetoSum = 0;
@@ -1549,6 +1638,96 @@
       window.__toastTimer = setTimeout(() => {
         toast.classList.remove('show');
       }, 3600);
+    }
+
+    function syncDirectorImageViewer() {
+      const imgEl = document.getElementById('directorImagePreview');
+      const emptyEl = document.getElementById('directorImageEmpty');
+      const openTabBtn = document.getElementById('btnOpenDirectorImageTab');
+      const clearBtn = document.getElementById('btnClearDirectorImage');
+      if (!imgEl || !emptyEl) return;
+
+      if (currentDirectorImageSrc) {
+        imgEl.src = currentDirectorImageSrc;
+        imgEl.style.display = 'block';
+        emptyEl.style.display = 'none';
+        if (clearBtn) clearBtn.style.display = 'inline-flex';
+        if (openTabBtn) {
+          openTabBtn.style.display = currentDirectorImageUrl ? 'inline-flex' : 'none';
+        }
+      } else {
+        imgEl.removeAttribute('src');
+        imgEl.style.display = 'none';
+        emptyEl.style.display = 'block';
+        if (openTabBtn) openTabBtn.style.display = 'none';
+        if (clearBtn) clearBtn.style.display = 'none';
+      }
+    }
+
+    function openShowImageModal() {
+      const inputEl = document.getElementById('directorImageUrlInput');
+      if (inputEl) {
+        inputEl.value = currentDirectorImageUrl || '';
+      }
+      syncDirectorImageViewer();
+      document.getElementById('modalShowImage').style.display = 'flex';
+      if (inputEl) {
+        setTimeout(() => inputEl.focus(), 30);
+      }
+    }
+
+    function applyDirectorImageUrl() {
+      const inputEl = document.getElementById('directorImageUrlInput');
+      const rawUrl = inputEl ? inputEl.value.trim() : '';
+      if (!rawUrl) {
+        showToast('Introduce o pega la URL de una imagen.');
+        return;
+      }
+      if (!/^(https?:\/\/|data:image\/|blob:)/i.test(rawUrl)) {
+        showToast('Usa una URL de imagen válida (http://, https:// o data:image/).');
+        return;
+      }
+      currentDirectorImageUrl = rawUrl;
+      currentDirectorImageSrc = rawUrl;
+      syncDirectorImageViewer();
+    }
+
+    function handleDirectorImageUrlKeydown(event) {
+      if (event.key === 'Enter') {
+        event.preventDefault();
+        applyDirectorImageUrl();
+      } else if (event.key === 'Escape') {
+        event.preventDefault();
+        closeModal('modalShowImage');
+      }
+    }
+
+    function handleDirectorImageFile(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        currentDirectorImageUrl = '';
+        currentDirectorImageSrc = e.target.result;
+        const inputEl = document.getElementById('directorImageUrlInput');
+        if (inputEl) inputEl.value = '';
+        syncDirectorImageViewer();
+      };
+      reader.readAsDataURL(file);
+      event.target.value = '';
+    }
+
+    function openDirectorImageInNewTab() {
+      if (!currentDirectorImageUrl) return;
+      window.open(currentDirectorImageUrl, '_blank', 'noopener,noreferrer');
+    }
+
+    function clearDirectorImage() {
+      currentDirectorImageUrl = '';
+      currentDirectorImageSrc = '';
+      const inputEl = document.getElementById('directorImageUrlInput');
+      if (inputEl) inputEl.value = '';
+      syncDirectorImageViewer();
     }
 
     function setBadgeStatus(badgeId, labelId, mode, badgeText, detailText) {
