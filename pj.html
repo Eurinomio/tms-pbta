@@ -1432,7 +1432,7 @@
     <div class="drive-explorer-card" onclick="event.stopPropagation()">
       <div class="drive-explorer-header">
         <span>EXPLORADOR DRIVE · TMS PBTA / PJ</span>
-        <button class="concept-modal-close" onclick="closeDriveExplorer(event)" title="Cerrar">×</button>
+        <button type="button" class="concept-modal-close" onclick="closeDriveExplorer(event)" title="Cerrar">×</button>
       </div>
       <div class="drive-explorer-subbar" id="driveExplorerSubbar">
         <span id="driveExplorerPath">Carpeta: TMS PBTA / PJ · Cargar, ✏️ renombrar o ✕ borrar</span>
@@ -1449,7 +1449,7 @@
     <div class="gemini-overlay-card" onclick="event.stopPropagation()">
       <div class="gemini-overlay-header">
         <span>PROMPT PARA GEMINI (HORA DE AVENTURAS)</span>
-        <button class="concept-modal-close" onclick="closeGeminiPromptOverlay(event)" title="Cerrar">×</button>
+        <button type="button" class="concept-modal-close" onclick="closeGeminiPromptOverlay(event)" title="Cerrar">×</button>
       </div>
       <div class="gemini-overlay-body">
         <div class="gemini-overlay-instruction" id="geminiOverlayStatus">
@@ -1512,7 +1512,11 @@
         <div class="d6 d6-black" id="diceBlack" onclick="rollRetoDice()" title="Clic para tirar">-</div>
       </div>
       <div class="roll-btn-container">
-        <button class="roll-btn" onclick="rollRetoDice()">🎲 Tirar</button>
+        <button class="roll-btn" onclick="rollRetoWithStat('REN')" title="Tirar usando Rendimiento">REN</button>
+        <button class="roll-btn" onclick="rollRetoWithStat('INT')" title="Tirar usando Intelecto">INT</button>
+        <button class="roll-btn" onclick="rollRetoWithStat('VIN')" title="Tirar usando Vínculo">VIN</button>
+      </div>
+      <div class="roll-btn-container" id="retoAdjustBtns" style="display: none;">
         <button class="mod-btn" onclick="modifyRetoSum(1)">+1</button>
         <button class="mod-btn" onclick="modifyRetoSum(-1)">-1</button>
       </div>
@@ -2019,6 +2023,9 @@
     let lastWhiteVal = null;
     let lastBlackVal = null;
     let isBlackWhite = false;
+    let hasRolledRetoInTab = false;
+    let lastRetoStatLabel = null;
+    let lastRetoStatMod = 0;
     let selectedAsistenciaTarget = null;
 
     // Variables de resultados y snapshots para congelar tiradas de daño y curación
@@ -2850,6 +2857,7 @@
         saveDriveLinkMeta();
 
         writeLocalSheetStorage();
+        resetRetoTabState();
         updateDamageDiceDisplay();
         updateHealingDiceDisplay();
         updateDriveStatusSummary('Ficha nueva en blanco');
@@ -3159,6 +3167,7 @@
       const willOpen = modal.style.display !== 'flex';
       modal.style.display = willOpen ? 'flex' : 'none';
       if (willOpen) {
+        resetRetoTabState();
         updateDamageDiceDisplay();
         updateHealingDiceDisplay();
       }
@@ -3184,14 +3193,85 @@
         else c.classList.remove('active');
       });
 
+      if (tabIndex === 0) resetRetoTabState();
       if (tabIndex === 2) updateDamageDiceDisplay();
       if (tabIndex === 3) updateHealingDiceDisplay();
     }
 
-    function rollRetoDice() {
+    function resetRetoTabState() {
+      hasRolledRetoInTab = false;
+      lastWhiteVal = null;
+      lastBlackVal = null;
+      currentRetoSum = 0;
+      isBlackWhite = false;
+      lastRetoStatLabel = null;
+      lastRetoStatMod = 0;
+
+      const whiteEl = document.getElementById('diceWhite');
+      const blackEl = document.getElementById('diceBlack');
+      const adjustBtns = document.getElementById('retoAdjustBtns');
+      const titleEl = document.getElementById('retoResultTitle');
+      const subEl = document.getElementById('retoSubStatus');
+      const extraEl = document.getElementById('retoExtraInfo');
+
+      if (whiteEl) whiteEl.innerText = '-';
+      if (blackEl) {
+        blackEl.className = 'd6 d6-black';
+        blackEl.innerText = '-';
+      }
+      if (adjustBtns) adjustBtns.style.display = 'none';
+      if (titleEl) {
+        titleEl.innerText = 'Suma: -';
+        titleEl.style.color = '#94a3b8';
+      }
+      if (subEl) subEl.innerText = '';
+      if (extraEl) extraEl.innerText = '';
+    }
+
+    function getSheetStatModifier(statKey) {
+      const fieldIdByStat = {
+        REN: 'stat_rendimiento',
+        INT: 'stat_intelecto',
+        VIN: 'stat_vinculo'
+      };
+
+      const targetId = fieldIdByStat[statKey];
+      if (!targetId) return 0;
+
+      let rawText = '';
+      const domEl = document.getElementById(targetId);
+      if (domEl) {
+        rawText = domEl.innerText || domEl.textContent || '';
+      } else {
+        try {
+          const saved = getStorage().getItem('pbta_sheet_data_master_v5');
+          if (saved) {
+            const parsed = JSON.parse(saved);
+            if (parsed && parsed[targetId]) {
+              const tmp = document.createElement('div');
+              tmp.innerHTML = parsed[targetId];
+              rawText = tmp.textContent || tmp.innerText || '';
+            }
+          }
+        } catch (e) {}
+      }
+
+      const cleaned = String(rawText).trim().replace(',', '.');
+      if (!cleaned) return 0;
+
+      const match = cleaned.match(/^[+-]?\d+(\.\d+)?/);
+      if (!match) return 0;
+
+      const num = parseFloat(match[0]);
+      if (isNaN(num) || num === 0) return 0;
+      return num;
+    }
+
+    function rollRetoWithStat(statKey = null) {
       lastWhiteVal = Math.floor(Math.random() * 6) + 1;
       lastBlackVal = Math.floor(Math.random() * 6) + 1;
       isBlackWhite = false;
+      hasRolledRetoInTab = true;
 
       const blackDiceEl = document.getElementById('diceBlack');
       blackDiceEl.className = "d6 d6-black";
@@ -3199,8 +3279,19 @@
       document.getElementById('diceWhite').innerText = lastWhiteVal;
       blackDiceEl.innerText = lastBlackVal;
 
-      currentRetoSum = lastWhiteVal + lastBlackVal;
+      const adjustBtns = document.getElementById('retoAdjustBtns');
+      if (adjustBtns) adjustBtns.style.display = 'flex';
+
+      const statMod = statKey ? getSheetStatModifier(statKey) : 0;
+      lastRetoStatLabel = statKey;
+      lastRetoStatMod = statMod;
+
+      currentRetoSum = lastWhiteVal + lastBlackVal + statMod;
       evaluateRetoResult();
+    }
+
+    function rollRetoDice() {
+      rollRetoWithStat(null);
     }
 
     function modifyRetoSum(amount) {
@@ -3250,7 +3341,11 @@
         blackDiceEl.innerText = lastBlackVal;
       }
 
-      currentRetoSum = lastWhiteVal + lastBlackVal;
+      hasRolledRetoInTab = true;
+      const adjustBtns = document.getElementById('retoAdjustBtns');
+      if (adjustBtns) adjustBtns.style.display = 'flex';
+
+      currentRetoSum = lastWhiteVal + lastBlackVal + (lastRetoStatMod || 0);
       evaluateRetoResult();
       closeAsistenciaSubModal();
     }
@@ -3282,17 +3377,21 @@
         }
       }
 
+      const modSuffix = (lastRetoStatLabel && lastRetoStatMod !== 0)
+        ? ` · ${lastRetoStatLabel} ${lastRetoStatMod > 0 ? '+' + lastRetoStatMod : lastRetoStatMod}`
+        : '';
+
       if (isBlackWhite) {
-        subEl.innerText = "AFORTUNADO (Asistencia)";
+        subEl.innerText = "AFORTUNADO (Asistencia)" + modSuffix;
         subEl.style.color = "#38bdf8";
       } else if (lastBlackVal > lastWhiteVal) {
-        subEl.innerText = "DESAFORTUNADO";
+        subEl.innerText = "DESAFORTUNADO" + modSuffix;
         subEl.style.color = "#f87171";
       } else if (lastWhiteVal > lastBlackVal) {
-        subEl.innerText = "AFORTUNADO";
+        subEl.innerText = "AFORTUNADO" + modSuffix;
         subEl.style.color = "#38bdf8";
       } else {
-        subEl.innerText = "NEUTRO (Empates)";
+        subEl.innerText = "NEUTRO (Empates)" + modSuffix;
         subEl.style.color = "#94a3b8";
       }
     }
