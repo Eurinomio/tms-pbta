@@ -1083,9 +1083,10 @@
     padding-top: 56px !important;
   }
 
-  /* Ajuste en cronicas.html para que la barra lateral no quede pegada arriba del todo */
+  /* Ajuste en barra lateral para que no quede pegada arriba ni cortada abajo */
   .sidebar {
     top: 60px !important;
+    max-height: calc(100vh - 75px) !important;
   }
 
   @media print {
@@ -1529,6 +1530,15 @@
     let currentExplorerScope = 'panel'; // 'panel' | 'pj' | 'pnj' | 'map'
     let pendingRenameTarget = null;     // { scope, fileId, currentName }
     let pendingDeleteTarget = null;     // { scope, fileId, fileName }
+
+    function escapeHtmlAttr(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;');
+    }
 
     function showToast(message) {
       const toast = document.getElementById('toastMsg');
@@ -2344,8 +2354,13 @@
         }
 
         if (isDragging) {
-          el.style.left = (clientX - startX) + 'px';
-          el.style.top = (clientY - startY) + 'px';
+          const rect = el.getBoundingClientRect();
+          const maxLeft = Math.max(8, window.innerWidth - rect.width - 8);
+          const maxTop = Math.max(48, window.innerHeight - rect.height - 8);
+          const nextLeft = Math.min(maxLeft, Math.max(8, clientX - startX));
+          const nextTop = Math.min(maxTop, Math.max(48, clientY - startY));
+          el.style.left = nextLeft + 'px';
+          el.style.top = nextTop + 'px';
         }
       }
 
@@ -2429,9 +2444,12 @@
         const range = selection.getRangeAt(0);
         const rect = range.getBoundingClientRect();
 
+        const topPos = Math.max(48, rect.top + window.scrollY - 38);
+        const leftPos = Math.max(8, rect.left + window.scrollX + (rect.width / 2) - 50);
+
         toolbar.style.display = 'flex';
-        toolbar.style.top = `${rect.top + window.scrollY - 38}px`;
-        toolbar.style.left = `${rect.left + window.scrollX + (rect.width / 2) - 50}px`;
+        toolbar.style.top = `${topPos}px`;
+        toolbar.style.left = `${leftPos}px`;
       } else {
         setTimeout(() => {
           if (window.getSelection().isCollapsed) toolbar.style.display = 'none';
@@ -2581,7 +2599,7 @@
 
         item.innerHTML = `
           <div class="map-info-side">
-            <input type="text" class="map-name-input" value="${m.name}" oninput="updateMapName('${id}', this.value)">
+            <input type="text" class="map-name-input" value="${escapeHtmlAttr(m.name)}" oninput="updateMapName('${id}', this.value)">
             <span class="pj-type">Mapa Táctico</span>
           </div>
           <div class="pj-actions">
@@ -2717,7 +2735,7 @@
         <html lang="es">
         <head>
           <meta charset="UTF-8">
-          <title>${mapName}</title>
+          <title>${escapeHtmlAttr(mapName)}</title>
           <style>
             body { font-family: sans-serif; text-align: center; padding: 20px; background: white; color: #0f172a; }
             h2 { font-family: serif; margin-bottom: 20px; }
@@ -2725,7 +2743,7 @@
           </style>
         </head>
         <body>
-          <h2>🗺️ ${mapName.toUpperCase()}</h2>
+          <h2>🗺️ ${escapeHtmlAttr(mapName.toUpperCase())}</h2>
           <img src="${dataUrl}">
           <script>
             window.onload = function() { window.print(); window.close(); }
@@ -2861,8 +2879,8 @@
 
         item.innerHTML = `
           <div class="pj-info">
-            <input type="text" class="pj-name-input" value="${char.name}" oninput="updateCharName('${id}', this.value)">
-            <span class="pj-type">${char.type}</span>
+            <input type="text" class="pj-name-input" value="${escapeHtmlAttr(char.name)}" oninput="updateCharName('${id}', this.value)">
+            <span class="pj-type">${escapeHtmlAttr(char.type)}</span>
           </div>
           <div class="pj-actions">
             <button class="btn-del-pj" onclick="deleteCharacter('${id}', event)" title="Borrar">×</button>
@@ -2882,7 +2900,7 @@
         characters[id].name = newName;
         saveCharactersStorage();
         if (activeId === id) {
-          document.getElementById('activePjIndicator').innerText = "FICHA ACTIVA: " + newName.toUpperCase();
+          document.getElementById('activePjIndicator').innerText = `FICHA ACTIVA (${characters[id].type}): ` + newName.toUpperCase();
         }
       }
     }
@@ -2944,9 +2962,7 @@
         }
       });
 
-      if (sheetData.healthLevel !== undefined) {
-        healthLevel = sheetData.healthLevel;
-      }
+      healthLevel = sheetData.healthLevel !== undefined ? (parseInt(sheetData.healthLevel, 10) || 0) : 0;
 
       if (sheetData.portraitSrc) {
         const img = document.getElementById('portraitImg');
@@ -3017,12 +3033,15 @@
       if (!activeId || !characters[activeId]) return;
       autoSaveActive();
       const char = characters[activeId];
-      const blob = new Blob([JSON.stringify(char.data)], { type: 'application/json' });
+      const blob = new Blob([JSON.stringify(char.data, null, 2)], { type: 'application/json' });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
       a.download = `ficha_${char.name.toLowerCase().replace(/\s+/g, '_')}.json`;
+      document.body.appendChild(a);
       a.click();
+      document.body.removeChild(a);
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
     }
 
     function saveCharactersStorage() {
@@ -3072,7 +3091,9 @@
       const a = document.createElement('a');
       a.href = url;
       a.download = `panel_director_pbta_${Date.now()}.json`;
+      document.body.appendChild(a);
       a.click();
+      document.body.removeChild(a);
       setTimeout(() => URL.revokeObjectURL(url), 1000);
     }
 
