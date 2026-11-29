@@ -43,8 +43,8 @@
       justify-content: center;
       gap: 6px;
       padding: 6px 12px;
-      z-index: 1500;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+      z-index: 10000;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
       font-family: 'Inter', sans-serif;
     }
 
@@ -124,7 +124,7 @@
     .tms-fixed-nav.is-mobile-env a {
       padding: 9px 12px;
       font-size: 0.85rem;
-      background: rgba(30, 41, 59, 0.55);
+      background: rgba(30, 41, 59, 0.75);
     }
 
     .sidebar {
@@ -158,7 +158,7 @@
       display: flex;
       flex-direction: column;
       flex-shrink: 0;
-      z-index: 1000;
+      z-index: 500;
     }
 
     /* BOTÓN DE MENÚ MÓVIL (Oculto en PC) */
@@ -259,6 +259,7 @@
       margin-bottom: 12px;
       border-bottom: 1px solid var(--border-color);
       padding-bottom: 6px;
+      scroll-margin-top: 115px;
     }
 
     .manual-content-container h3 {
@@ -298,7 +299,7 @@
       color: #94a3b8;
     }
 
-    /* ADAPTACIÓN RESPONSIVE PARA MÓVILES (Fijo arriba) */
+    /* ADAPTACIÓN RESPONSIVE PARA MÓVILES */
     @media (max-width: 900px) {
       body { padding: 10px; padding-top: 56px; }
       .manual-layout {
@@ -306,12 +307,18 @@
       }
       aside {
         position: sticky;
-        top: 54px;
+        top: 52px;
         width: 100%;
         height: auto;
         background: var(--bg-color);
-        padding-bottom: 10px;
-        z-index: 9999;
+        padding-bottom: 8px;
+        z-index: 500;
+        transition: opacity 0.15s ease;
+      }
+      /* Cuando se abre el menú superior en móvil, ocultamos temporalmente el botón del índice para evitar cualquier solapamiento */
+      body.tms-nav-expanded aside {
+        opacity: 0;
+        pointer-events: none;
       }
       .mobile-toc-toggle {
         display: flex;
@@ -370,7 +377,7 @@
         <div class="toc-title">Índice del Manual</div>
         <ul class="toc-list">
           <li><button class="toc-link" onclick="scrollToSection('acciones')">1. Acciones Rutinarias</button></li>
-          <li><button class="toc-link" onclick="scrollToSection('retos')">2. Retos y Tiradas</button></li>
+          <li><button class="toc-link" onclick="scrollToSection('retos')">2. Retos</button></li>
           <li><button class="toc-link" onclick="scrollToSection('interferencias')">3. Interferencias</button></li>
           <li><button class="toc-link" onclick="scrollToSection('etiquetas')">4. Etiquetas</button></li>
           <li><button class="toc-link" onclick="scrollToSection('sacrificios')">5. Sacrificios</button></li>
@@ -383,11 +390,11 @@
           <li><button class="toc-link" onclick="scrollToSection('equipamiento')">12. Equipamiento</button></li>
           <li><button class="toc-link" onclick="scrollToSection('inventario')">13. Inventario</button></li>
           <li><button class="toc-link" onclick="scrollToSection('amenaza')">14. Amenaza</button></li>
-          <li><button class="toc-link" onclick="scrollToSection('riqueza')">15. Riqueza y Trueque</button></li>
+          <li><button class="toc-link" onclick="scrollToSection('riqueza')">15. Riqueza y Adquisición</button></li>
           <li><button class="toc-link" onclick="scrollToSection('peligro')">16. Situaciones de Peligro</button></li>
           <li><button class="toc-link" onclick="scrollToSection('reacciones')">17. Reacciones</button></li>
           <li><button class="toc-link" onclick="scrollToSection('crear-pj')">18. Crear PJ</button></li>
-          <li><button class="toc-link" onclick="scrollToSection('experiencia')">19. Experiencia</button></li>
+          <li><button class="toc-link" onclick="scrollToSection('experiencia')">19. Ganar y Gastar Experiencia</button></li>
           <li><button class="toc-link" onclick="scrollToSection('crear-pnj')">20. Crear PNJ Principales</button></li>
         </ul>
       </nav>
@@ -855,7 +862,7 @@
           <li>Añade Etiquetas:
             <ul>
               <li><strong>Comparsa:</strong> 1 Etiqueta.</li>
-              <li><strong>Relevante:</strong> 2 Etiqueta.</li>
+              <li><strong>Relevante:</strong> 2 Etiquetas.</li>
               <li><strong>Destacado:</strong> 4 Etiquetas.</li>
               <li><strong>Principal:</strong> 6 Etiquetas.</li>
             </ul>
@@ -922,10 +929,12 @@
       }
 
       function setOpenState(open) {
+        const isOpen = Boolean(open);
         if (!nav || !btn || !arrow) return;
-        nav.classList.toggle('is-open', Boolean(open));
-        btn.setAttribute('aria-expanded', open ? 'true' : 'false');
-        arrow.textContent = open ? '▲' : '▼';
+        nav.classList.toggle('is-open', isOpen);
+        document.body.classList.toggle('tms-nav-expanded', isOpen && nav.classList.contains('is-mobile-env'));
+        btn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+        arrow.textContent = isOpen ? '▲' : '▼';
       }
 
       function syncMobileMode() {
@@ -934,6 +943,8 @@
         nav.classList.toggle('is-mobile-env', mobile);
         if (!mobile) {
           setOpenState(false);
+        } else {
+          document.body.classList.toggle('tms-nav-expanded', nav.classList.contains('is-open'));
         }
       }
 
@@ -963,7 +974,7 @@
       if (element) {
         element.scrollIntoView({ behavior: 'smooth', block: 'start' });
 
-        // En móviles, oculta el menú al hacer clic en una sección
+        // En móviles, oculta el menú del índice al hacer clic en una sección
         if (window.innerWidth <= 900) {
           const toc = document.getElementById('manualToc');
           const icon = document.getElementById('toggleIcon');
