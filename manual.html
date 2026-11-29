@@ -25,7 +25,57 @@
       background-color: var(--bg-color);
       color: var(--text-main);
       padding: 20px;
+      padding-top: 56px;
       min-height: 100vh;
+    }
+
+    /* BARRA DE NAVEGACIÓN SUPERIOR FIJA TMS PBTA */
+    .tms-fixed-nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      min-height: 44px;
+      background: #0f172a;
+      border-bottom: 1px solid #334155;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 6px 12px;
+      flex-wrap: wrap;
+      z-index: 1500;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+      font-family: 'Inter', sans-serif;
+    }
+
+    .tms-fixed-nav a {
+      color: #e2e8f0;
+      text-decoration: none;
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 5px 10px;
+      border-radius: 4px;
+      transition: background 0.15s ease, color 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .tms-fixed-nav a:hover {
+      background: #1e293b;
+      color: #38bdf8;
+    }
+
+    .sidebar {
+      top: 60px;
+    }
+
+    @media print {
+      .tms-fixed-nav {
+        display: none;
+      }
+      body {
+        padding-top: 0;
+      }
     }
 
     /* DISEÑO GENERAL CON POSICIONAMIENTO FIJO PARA ORDENADOR */
@@ -41,8 +91,8 @@
     aside {
       width: 280px;
       position: sticky;
-      top: 20px;
-      height: calc(100vh - 40px);
+      top: 64px;
+      height: calc(100vh - 84px);
       display: flex;
       flex-direction: column;
       flex-shrink: 0;
@@ -188,13 +238,13 @@
 
     /* ADAPTACIÓN RESPONSIVE PARA MÓVILES (Fijo arriba) */
     @media (max-width: 900px) {
-      body { padding: 10px; }
+      body { padding: 10px; padding-top: 56px; }
       .manual-layout { 
         flex-direction: column;
       }
       aside {
         position: sticky;
-        top: 10px;
+        top: 54px;
         width: 100%;
         height: auto;
         background: var(--bg-color);
@@ -221,63 +271,6 @@
   </style>
 </head>
 <body>
-<!-- BARRA DE NAVEGACIÓN SUPERIOR FIJA TMS PBTA -->
-<style>
-  .tms-fixed-nav {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    min-height: 44px;
-    background: #0f172a;
-    border-bottom: 1px solid #334155;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 6px;
-    padding: 6px 12px;
-    flex-wrap: wrap;
-    z-index: 1500;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
-    font-family: 'Inter', sans-serif;
-  }
-
-  .tms-fixed-nav a {
-    color: #e2e8f0;
-    text-decoration: none;
-    font-size: 0.78rem;
-    font-weight: 600;
-    padding: 5px 10px;
-    border-radius: 4px;
-    transition: background 0.15s ease, color 0.15s ease;
-    white-space: nowrap;
-  }
-
-  .tms-fixed-nav a:hover {
-    background: #1e293b;
-    color: #38bdf8;
-  }
-
-  /* Espacio superior para que la barra fija no tape el inicio de cada página */
-  body {
-    padding-top: 56px !important;
-  }
-
-  /* Ajuste en cronicas.html para que la barra lateral no quede pegada arriba del todo */
-  .sidebar {
-    top: 60px !important;
-  }
-
-  @media print {
-    .tms-fixed-nav {
-      display: none !important;
-    }
-    body {
-      padding-top: 0 !important;
-    }
-  }
-</style>
-
 <nav class="tms-fixed-nav" aria-label="Navegación principal del sitio">
   <a href="index.html">Página principal</a>
   <a href="manual.html">Manual de reglas</a>
@@ -287,6 +280,7 @@
   <a href="cronicas.html">Lista de crónicas</a>
   <a href="mapas.html">Generador de mapas</a>
 </nav>
+
   <div class="manual-layout">
     
     <!-- BARRA LATERAL -->
@@ -340,9 +334,9 @@
           <li><strong>Si sale 6 o menos:</strong> Fracasas y no consigues lo que quieres.</li>
           <li><strong>7 a 12:</strong> Éxito. Consigues tu objetivo.</li>
         </ul>
-        <p>Además, si el dado de fortuna es el más alto de los dos, se generan fracasos o éxitos afortunados que generan un golpe de suerte definido y descrito por el jugador (el Director ayudará a equilibrar la propuesta del jugador) que pueden traducirse en una etiqueta de estado beneficiosa. Un éxito afortunado de 10 o más se considera un Triunfo. Cuando se saca un Triunfo el jugador elige entre: 1 fragmento de experiencia o recuperar una etiqueta personal (ver: EXPERIENCIA).</p>
-        <p>Si, por el contrario, el dado de desgracia prevalece, esa acción, haya tenido éxito o no, puede generar una reacción perjudicial descrita por el Director o un efecto de estado que perjudique al jugador. Un fracaso desafortunado de 3 o menos, otorga una marca de amenaza al Director (Ver: AMENAZA).</p>
-        <p>Si ambos dados sacan el mismo número no habrá consecuencias afortunadas ni desafortunadas.</p>
+        <p>Además, si el dado de fortuna es el más alto de los dos, se generan fracasos o éxitos afortunados que generan un golpe de suerte definido y descrito por el jugador (el Director ayudará a equilibrar la propuesta del jugador) que pueden traducirse en una Etiqueta temporal beneficiosa (ver: ETIQUETAS). Un éxito afortunado de 10 o más se considera un Triunfo. Cuando se saca un Triunfo el jugador elige entre: 1 fragmento de experiencia o recuperar una Etiqueta personal (ver: GANAR Y GASTAR EXPERIENCIA).</p>
+        <p>Si, por el contrario, el dado de desgracia prevalece, esa acción, haya tenido éxito o no, puede generar una reacción perjudicial descrita por el Director o un efecto de estado (Etiqueta temporal) que perjudique al jugador. Un fracaso desafortunado de 3 o menos, otorga una marca de Amenaza al Director (ver: AMENAZA).</p>
+        <p>Si ambos dados sacan el mismo número, no habrá consecuencias afortunadas ni desafortunadas.</p>
       </section>
 
       <section id="interferencias">
@@ -353,76 +347,106 @@
           <li><strong>Dificultad difícil:</strong> Interferencia menor. El director tira 2d4, quédate con el resultado menor y réstalo al total de tu tirada.</li>
           <li><strong>Dificultad imposible:</strong> Interferencia mayor. El director tira 2d4, quédate con el resultado mayor y réstalo al total de tu tirada.</li>
         </ul>
-        <p>Las Interferencias pueden disminuir, aumentar o desaparecer agotando etiquetas.</p>
+        <p>Las Interferencias pueden disminuir, aumentar o desaparecer agotando Etiquetas.</p>
       </section>
 
       <section id="etiquetas">
         <h2>4. Etiquetas</h2>
         <p>Son frases o palabras que definen al personaje o el equipamiento que llevan y pueden ser agotadas (tachadas) por el jugador o por el Director de la partida para afectar a la dificultad de las tiradas o generar acontecimientos narrativos.</p>
-        <p>Cada vez que agotes una o más etiquetas para algo, el Director obtendrá una marca de amenaza. Cuando tenga tantas marcas como jugadores, conseguirá una Amenaza (Ver: Amenaza). El Director precisará gastar una Amenaza para poder agotar una o más etiquetas y así ponerles las cosas difíciles a los jugadores.</p>
-        <p>Casi todas las etiquetas agotadas se reinician al inicio de cada escena o ronda de combate, excepto que la etiqueta desaparezca por coherencia con la narrativa. Por ejemplo: Te desequipas o te arrebatan el arma a la que estaban vinculadas esas etiquetas, o te curas un efecto de estado haciendo que esa etiqueta de estado desaparezca, o pierdes una etiqueta personal debido a una profunda transformación de tu personaje.</p>
-        <p>Además, todas las etiquetas se reinician al llevar a cabo una escena de descanso que equivale a dormir 6 horas.</p>
+        <p>Cada vez que consumas una o más Etiquetas para algo, el Director obtendrá una marca de amenaza. Cuando tenga tantas marcas como jugadores, conseguirá una Amenaza (Ver: Amenaza). El Director precisará gastar una Amenaza para poder consumir una o más Etiquetas y así ponerles las cosas difíciles a los jugadores.</p>
+        <p>TODAS las Etiquetas consumidas se reinician al inicio de cada escena o ronda de combate, excepto que la Etiqueta desaparezca por coherencia con la narrativa. Por ejemplo: Te desequipas o te arrebatan el arma a la que estaban vinculadas esas Etiquetas, o te curas un efecto de estado haciendo que esa Etiqueta temporal desaparezca, o pierdes una Etiqueta personal debido a una profunda transformación de tu personaje.</p>
+        <p>Además, TODAS las Etiquetas se reinician al llevar a cabo una escena de descanso que equivale a dormir 6 horas.</p>
 
-        <h3>Formas de uso de las etiquetas:</h3>
-        <p><strong>Para modificar las dificultades de las tiradas de retos:</strong> Las etiquetas agotadas por el jugador (personales, de estado, de su equipamiento o de otros objetos que porte), ya sean suyas, de un PNJ o de la propia escena, pueden reducir el grado de interferencia a favor de su personaje a cambio de ser marcadas e inutilizadas hasta la siguiente sesión de juego. De este modo, se transformará las interferencias mayores en interferencias menores, las menores en inexistentes, y las inexistentes generarán un bonificador +1 a la tirada por cada etiqueta extra consumida.</p>
-        <p>Por el contrario, las etiquetas de todo tipo agotadas por el Director (gastando 1 Amenaza) aumentan el grado de interferencia en su detrimento. Así, las tiradas sin Interferencias pasarán a tener Interferencias menores, las Interferencias menores se transformarán en Interferencias mayores y las mayores añadirán +1 al resultado del dado de interferencia por cada etiqueta extra consumida.</p>
-        
-        <div class="example-box">
-          <strong>Ejemplo:</strong> Vas a trepar por una pared de 20 metros de altura sin casi asideros. Es un reto difícil (con interferencia menor). Pero decides agotar tu etiqueta personal «Hombre lagarto» y la etiqueta de herramienta de tu piqueta llamada «Escalada fácil». Esto reduce en dos niveles la dificultad, pasando de ser una tirada difícil a una tirada estándar con +1 al dado. O quizás sea al contrario, quizás el Director use tus etiquetas de estado «Enfermo» y la etiqueta de tu vestimenta «Voluminosa» para transformar la tirada de escalada en un reto muy difícil +1 en el dado de Interferencia.
-        </div>
-
-        <p><strong>Para contrarrestar efectos de estado o consecuencias de las tiradas afortunadas o desafortunadas:</strong></p>
-        <div class="example-box">
-          <strong>Ejemplo:</strong> Si has llevado a cabo una tirada de reto para derribar a un enemigo y te ha salido desafortunada y vas a recibir la etiqueta «Contusionado», puedes agotar tu etiqueta personal «Duro como una piedra» para negarlo.<br>
-          <strong>Otro ejemplo:</strong> Gastando Amenaza, el Director evita que tu ataque afortunado de magia helada genere la etiqueta «Congelado» en tu enemigo, ¿cómo? pues agotando la etiqueta personal «Elemental de fuego» que este posee.
-        </div>
-
-        <p><strong>Para justificar los efectos de tiradas afortunadas o desafortunadas siempre que no estén agotadas:</strong></p>
-        <div class="example-box">
-          <strong>Ejemplo:</strong> Paras un golpe bloqueando con tu bastón electrificado. Si la tirada de defensa (ya sea exitosa o no) sale afortunada podrás usar esa etiqueta, siempre que no esté agotada, para infligir la etiqueta de estado «Aturdido» al contrincante como consecuencia de tu buena fortuna.
-        </div>
-
-        <p><strong>Para cambiar la narración:</strong> Las etiquetas también pueden ser activadas por el director o los jugadores para cambiar la narración en la dirección que beneficie o perjudique al jugador y que tenga relación con las etiquetas consumidas, aplicando una o más etiquetas para transformar la narrativa de una escena.</p>
-        <div class="example-box">
-          <strong>Ejemplo:</strong> Agotas tu etiqueta «Hijo de cortesano» y la etiqueta «Hombre de negocios» para decirle al Director que conoces personalmente a uno de los banqueros que asiste a la recepción del barón. Cuando hables con él, te saludará por tu nombre. O, por el contrario, el Director, gastando Amenaza, podría usar esas mismas etiquetas para que un grupo de rateros que hay en la taberna te tome como su próximo objetivo.
-        </div>
-
-        <p><strong>Para transformar tiradas estándar en acciones sin tirada:</strong> Además de lo anterior, las etiquetas funcionan como atajos narrativos a los retos de dificultad estándar que evitan la tirada de dados. Siempre que un personaje tenga tres o más etiquetas no agotadas que puedan ayudar a una acción de dificultad estándar, tendrán éxito de manera inmediata sin tirada de dados y sin connotaciones de fortuna o infortunio.</p>
-        <div class="example-box">
-          <strong>Ejemplo:</strong> Te encuentras con una vieja puerta de madera con cerradura oxidada que no te deja seguir avanzando, pero tienes sin agotar la etiqueta personal «Grandullón», la etiqueta «Bárbaro del norte» y la etiqueta de equipamiento «Aplastante» de tu maza, así que la tirada estándar para echar la vieja puerta abajo ya no es necesaria, ejecuta la acción sin más.
-        </div>
-
-        <p><strong>Para provocar daño extra o curación extra:</strong> Se puede gastar una etiqueta de estado o cualquier otra coherente para añadir un daño extra a un contrincante tras una tirada de daño, o recuperar un punto de bienestar extra tras una tirada de curación o descanso.</p>
-
-        <h3>Tipos de etiquetas:</h3>
+        <h3>Tipos de Etiquetas:</h3>
         <ul>
-          <li><strong>Etiquetas personales:</strong> Se configuran en la creación de personaje y solo se añaden más etiquetas personales por acontecimientos de la historia, también pueden perderse etiquetas personales por el mismo motivo. Aparte de reiniciarse igual que las demás etiquetas, se puede también recuperar alguna etiqueta personal cuando se activa el Flujo de un PJ, o cuando se sacan éxitos de resultado 10 o más. Las etiquetas personales de un personaje pueden desaparecer, transformarse o ganarse nuevas etiquetas según lo que ocurra en la historia.</li>
-          <li><strong>Etiquetas de equipamiento:</strong> Asociadas a un objeto equipable. Mientras el objeto siga equipado, la etiqueta perdurará. Los objetos pueden mejorarse y transformarse mediante procesos creativos o artesanales para añadirles etiquetas.</li>
-          <li><strong>Etiquetas de herramientas:</strong> Asociadas a objetos que se albergan en el inventario y se usan para facilitar tiradas. Son etiquetas permanentes y nunca se agotan, pero son muy específicas y usarlas sigue generando marcas de amenaza. Cada herramienta solo tiene una etiqueta asociada y solo se puede escoger una herramienta de todas las disponibles para influir en una acción o facilitar una tirada.</li>
-          <li><strong>Etiquetas de consumibles:</strong> Cuando estas etiquetas se agotan producen el efecto deseado a cambio de eliminar el objeto que las contiene. Estas etiquetas, por si solas, NO generan marcas de amenaza.</li>
-          <li><strong>Etiquetas de estado:</strong> Etiquetas que se anuncian a todos los jugadores cuando cualquier personaje adquiere un estado beneficioso o perjudicial. Cuando se agotan, se reinician en la siguiente escena narrativa o ronda de combate. Desaparecen cuando se lleva a cabo acciones narrativas que disipen el estado en cuestión o tras un tiempo determinado marcado por el Director.</li>
-          <li><strong>Etiquetas de Escena:</strong> Cuando comienza una escena, los personajes entran en un nuevo escenario o hay un cambio de la narrativa se generan etiquetas de escena que el director escribe en un papel para que todos puedan verlas. Estas etiquetas perduran hasta que cambia la escena o la localización. Si la etiqueta permanece y se gasta, se reiniciará al inicio de cada Escena o ronda de combate como todas las etiquetas.</li>
+          <li><strong>Etiquetas personales:</strong> Se configuran en la creación de personaje y solo se añaden más Etiquetas personales por acontecimientos de la historia, también pueden perderse Etiquetas personales por el mismo motivo. Aparte de reiniciarse igual que las demás Etiquetas, se puede también recuperar alguna Etiqueta personal cuando se activa el Flujo de un PJ, o cuando se sacan éxitos de resultado 10 o más. Las Etiquetas personales de un personaje pueden desaparecer, transformarse o ganarse nuevas Etiquetas según lo que ocurra en la historia.</li>
+          <li><strong>Etiquetas de equipamiento:</strong> Asociadas a un objeto que se puede equipar. Mientras el objeto siga equipado, la Etiqueta perdurará. Los objetos pueden mejorarse y transformarse mediante procesos creativos o artesanales para añadirles Etiquetas.</li>
+          <li><strong>Etiquetas temporales:</strong> Etiquetas que se anuncian a todos los jugadores cuando cualquier personaje adquiere un estado beneficioso o perjudicial. Desaparecen cuando se lleva a cabo acciones narrativas que disipen el estado en cuestión o tras un tiempo determinado marcado por el Director.</li>
+          <li><strong>Etiquetas de Escena:</strong> Cuando comienza una escena, los personajes entran en un nuevo escenario o hay un cambio de la narrativa se generan Etiquetas de escena que el director escribe en un papel para que todos puedan verlas. Estas Etiquetas perduran hasta que cambia la escena o la localización. Lo normal es que haya entre 0 a 2 Etiquetas en una Escena.</li>
         </ul>
 
-        <h3>Descubrir etiquetas</h3>
-        <p>El Director de juego solo puede usar etiquetas con amenaza, pero a cambio, tiene una ventaja. Tiene acceso a todas las etiquetas del juego, tanto de PNJ como de PJ. Mientras que las etiquetas de estado de los PNJ son públicas y todo el mundo debe poder saberlas, las personales y de equipamiento de los PNJ y contrincantes solo pueden ser reveladas a los jugadores mediante tiradas de análisis, observación, sentidos, psicología, deducción o similares. El Director revelará algo del PNJ o de su equipamiento (si se intenta analizar lo que dicho personaje lleva) y, si hay una etiqueta que tenga sentido con la naturaleza de la tirada, la anunciará en alto, diciendo, algo como: «Revelas la etiqueta: Ansioso».</p>
+        <h3>Reglas de consumo de Etiquetas:</h3>
+        <p>Cuando se consumen Etiquetas se debe tener en cuenta lo siguiente:</p>
+        <ul>
+          <li><strong>No se pueden consumir dos Etiquetas de la misma categoría procedentes de un mismo personaje o escena.</strong>
+            <div class="example-box">
+              <strong>Ejemplo:</strong> Si consumo la Etiqueta personal «Bárbaro» para potenciar mi ataque, no puedo gastar otra Etiqueta personal de mi personaje como «Forzudo», ya que es de la misma categoría y del mismo personaje. Lo que sí podría hacer es consumir la Etiqueta personal «Enclenque» de mi enemigo (misma categoría de Etiqueta, pero procedente de un personaje distinto).
+            </div>
+          </li>
+          <li><strong>Las Etiquetas personales y las temporales se consideran Etiquetas de un mismo tipo en cuanto a su consumo se refiere.</strong>
+            <div class="example-box">
+              <strong>Ejemplo:</strong> Si un PJ tiene la Etiqueta personal «Enclenque» y la Etiqueta temporal «Envenenado» (debido a un veneno ingerido), el Director solo puede consumir una de esas dos etiquetas (gastando la correspondiente Amenaza) para aumentar la dificultad de la tirada de defensa del pobre PJ.
+            </div>
+          </li>
+        </ul>
+
+        <h3>Usos de Etiquetas:</h3>
+        <p>Las Etiquetas se consumen para los siguientes fines:</p>
+        <p><strong>Para modificar las dificultades de las tiradas de retos:</strong> Las Etiquetas agotadas por el jugador ya sean suyas, de un PNJ o de la propia escena, pueden reducir el grado de interferencia a favor de su personaje a cambio de ser marcadas e inutilizadas hasta la siguiente sesión de juego. De este modo, se transformará las interferencias mayores en interferencias menores, las menores en inexistentes, y las inexistentes generarán un bonificador +1 a la tirada por cada Etiqueta extra consumida. Un bonificador +2 a la tirada es lo máximo que se puede conseguir por este método.</p>
+        <p>Por el contrario, las Etiquetas de todo tipo agotadas por el Director (gastando 1 Amenaza) aumentan el grado de interferencia en su detrimento. Así, las tiradas sin Interferencias pasarán a tener Interferencias menores, las Interferencias menores se transformarán en Interferencias mayores y las mayores añadirán +1 al resultado del dado de interferencia por cada Etiqueta extra consumida. Un bonificador +2 a las Interferencias es lo máximo que se puede alcanzar.</p>
+        
         <div class="example-box">
-          <strong>Ejemplo:</strong> Alguien tira INT para analizar el arma del personaje, es un arma peculiar y la tirada no es fácil, pero el jugador gasta sus etiquetas «Armero» y «Observador» para reducir la dificultad de la tirada. Tiene éxito desafortunado. El Director declara: «Reconoces ese cuchillo como un cuchillo de manufactura antigua, propia de las tribus de cazadores chamanes del sur que suelen adulterarlos con sustancias. Revelas la etiqueta del cuchillo: Envenenado. Por desgracia (ya que has sacado tirada desafortunada), el portador del cuchillo se ha dado cuenta de cómo fijas tu vista en el arma y comienza a sospechar de tus intenciones. Adquiere la etiqueta de estado: Suspicaz» (etiqueta que el Director podrá usar más adelante en tu contra gastando amenaza, y que se seguirá reiniciando en cada escena hasta que hagas algo para que desaparezca, como, por ejemplo, ganarte la confianza del chamán).
+          <strong>Ejemplo:</strong> Vas a trepar por una pared de 20 metros de altura sin casi asideros. Es un reto difícil (con interferencia menor). Pero decides agotar tu Etiqueta personal «Hombre lagarto» y la Etiqueta de herramienta de tu piqueta llamada «Escalada fácil». Esto reduce en dos niveles la dificultad, pasando de ser una tirada difícil a una tirada estándar con +1 al dado. O quizás sea al contrario, quizás el Director use tus Etiqueta temporal «Enfermo» y la Etiqueta de tu vestimenta «Voluminosa» para transformar la tirada de escalada en un reto muy difícil +1 en el dado de Interferencia.
         </div>
-        <p>El Director también tendrá la obligación de revelar etiquetas siempre que las circunstancias o acciones de los personajes (PJ o PNJ) las hagan evidentes, o que la naturaleza de un objeto o una persona sea perfectamente visible.</p>
+
+        <p><strong>Para contrarrestar efectos de estado (Etiquetas temporales) o consecuencias de las tiradas afortunadas o desafortunadas:</strong></p>
         <div class="example-box">
-          <strong>Ejemplo:</strong> Una espada o arma de filo, siempre revelará la etiqueta Cortante, ya que es algo obvio.<br>
-          <strong>Otro ejemplo:</strong> El Director debe revelar y anunciar la etiqueta «Magia de fuego» de un bastón cuando su usuario haya usado una habilidad mágica de fuego asociada a dicha arma.<br>
-          <strong>Otro ejemplo:</strong> El Director debe revelar la etiqueta «Sheriff del condado» de un PNJ, si alguien se dirige a él por este título.
+          <strong>Ejemplo:</strong> Si has llevado a cabo una tirada de reto para derribar a un enemigo y te ha salido desafortunada y vas a recibir la Etiqueta «Contusionado», puedes agotar tu Etiqueta personal «Duro como una piedra» para negarlo.<br>
+          <strong>Otro ejemplo:</strong> Gastando Amenaza, el Director evita que tu ataque afortunado de magia helada genere la Etiqueta «Congelado» en tu enemigo, ¿cómo? pues agotando la Etiqueta personal «Elemental de fuego» que este posee.
         </div>
+
+        <p><strong>Para cambiar la narración:</strong> Las Etiquetas también pueden ser activadas por el director o los jugadores para cambiar la narración en la dirección que beneficie o perjudique al jugador y que tenga relación con las Etiquetas consumidas, aplicando una o más Etiquetas para transformar la narrativa de una escena.</p>
+        <div class="example-box">
+          <strong>Ejemplo:</strong> Agotas tu Etiqueta «Hijo de cortesano» y la Etiqueta «Hombre de negocios» para decirle al Director que conoces personalmente a uno de los banqueros que asiste a la recepción del barón. Cuando hables con él, te saludará por tu nombre. O, por el contrario, el Director, gastando Amenaza, podría usar esas mismas Etiquetas para que un grupo de rateros que hay en la taberna te tome como su próximo objetivo.
+        </div>
+
+        <p><strong>Para provocar daño o curación extras:</strong> Se puede gastar una Etiqueta temporal o cualquier otra coherente para añadir un daño extra a un contrincante tras una tirada de daño, o recuperar un punto de bienestar extra tras una tirada de curación o descanso.</p>
+
+        <h3>Beneficios de las etiquetas no consumidas:</h3>
+        <p>Las etiquetas que permanecen sin consumir también aportan ciertos beneficios:</p>
+        <ul>
+          <li><strong>Transforman tiradas estándar en acciones sin tirada:</strong> Además de lo anterior, las Etiquetas funcionan como atajos narrativos a los retos de dificultad estándar que evitan la tirada de dados. Siempre que un personaje tenga tres o más Etiquetas no agotadas que puedan ayudar a una acción de dificultad estándar, tendrán éxito de manera inmediata sin tirada de dados y sin connotaciones de fortuna o infortunio.
+            <div class="example-box">
+              <strong>Ejemplo:</strong> Te encuentras con una vieja puerta de madera con cerradura oxidada que no te deja seguir avanzando, pero tienes sin agotar la Etiqueta personal «Grandullón», la Etiqueta «Bárbaro del norte» y la Etiqueta de equipamiento «Aplastante» de tu maza, así que la tirada estándar para echar la vieja puerta abajo ya no es necesaria, ejecuta la acción sin más.
+            </div>
+          </li>
+          <li><strong>Justifican los efectos de tiradas afortunadas (jugadores) o desafortunadas (Director) siempre que no estén agotadas:</strong>
+            <div class="example-box">
+              <strong>Ejemplo:</strong> Paras un golpe bloqueando con tu bastón electrificado. Si la tirada de defensa (ya sea exitosa o no) sale afortunada podrás usar su Etiqueta «Eléctrico», siempre que no esté agotada, para infligir al atacante la Etiqueta temporal «Aturdido» como consecuencia de tu buena fortuna.
+            </div>
+          </li>
+        </ul>
+
+        <h3>Descubrir Etiquetas</h3>
+        <p>El Director de juego solo puede usar Etiquetas gastando Amenaza, pero, a cambio, tiene una ventaja compensatoria: tiene acceso a todas las Etiquetas del juego, tanto de los PNJ como de los PJ. Los jugadores no tienen esta facilidad.</p>
+        <p>Mientras que las Etiquetas temporales infligidas a cualquier personaje son públicas y todo el mundo debe poder saberlas, las Etiquetas personales y de equipamiento de los PNJ y contrincantes solo pueden ser reveladas a los jugadores mediante:</p>
+        <ul>
+          <li><strong>Tiradas (de análisis, observación, sentidos, psicología, deducción o similares):</strong> El Director revelará algo del PNJ o de su equipamiento (si se intenta analizar lo que dicho personaje lleva) y, si hay una Etiqueta que tenga sentido con la naturaleza de la tirada, la anunciará en alto, diciendo, algo como: «Revelas la Etiqueta: Ansioso».
+            <div class="example-box">
+              <strong>Ejemplo:</strong> Alguien tira INT para analizar el arma del personaje, es un arma peculiar y la tirada no es fácil, pero el jugador gasta su Etiqueta «Armero» para reducir la dificultad de la tirada. Tiene éxito desafortunado. El Director declara: «Reconoces ese cuchillo como un cuchillo de manufactura antigua, propia de las tribus de cazadores chamanes del sur que suelen adulterarlos con sustancias. Revelas la Etiqueta del cuchillo: Envenenado. Por desgracia (ya que has sacado tirada desafortunada), el portador del cuchillo se ha dado cuenta de cómo fijas tu vista en el arma y comienza a sospechar de tus intenciones. Adquiere la Etiqueta temporal: Suspicaz. Esta Etiqueta de Suspicaz podrá ser usada más adelante en tu contra».
+            </div>
+          </li>
+          <li><strong>Circunstancias o acciones de los personajes que las hagan evidentes:</strong>
+            <div class="example-box">
+              <strong>Ejemplo:</strong> El Director debe revelar y anunciar la Etiqueta «Magia de fuego» de un bastón cuando su usuario haya usado una habilidad mágica de fuego asociada a dicha arma.<br>
+              <strong>Otro ejemplo:</strong> El Director debe revelar la Etiqueta «Sheriff del condado» de un PNJ, si alguien se dirige a él por este título, aunque vaya de incógnito.
+            </div>
+          </li>
+          <li><strong>La naturaleza evidente y visible de un objeto o el cargo visible de una persona:</strong>
+            <div class="example-box">
+              <strong>Ejemplo:</strong> Una espada o arma de filo, siempre revelará la Etiqueta Cortante, ya que es algo obvio.<br>
+              <strong>Otro ejemplo:</strong> Si un personaje va vestido con un uniforme de sheriff con la palabra Sheriff a la espalda, los personajes pueden apelar a la etiqueta Sheriff directamente, aunque no la hayan revelado y aunque esta resulte no ser verdad (por ejemplo, era un impostor). Mientras ese personaje se presente y se haga pasar visiblemente por un Sheriff y hasta que esto se desmienta, podrán usarla. INCLUSO, aunque el Director no haya incluido esa etiqueta tan evidente entre las Etiquetas personales de su ficha.
+            </div>
+          </li>
+        </ul>
       </section>
 
       <section id="sacrificios">
         <h2>5. Sacrificios</h2>
-        <p>Se puede hacer sacrificio para reducir en uno la dificultad de la tirada como si se usara una etiqueta, solo se puede hacer un sacrificio por tirada.</p>
+        <p>Se puede hacer sacrificio para reducir en uno la dificultad de la tirada como si se usara una Etiqueta, solo se puede hacer un sacrificio por tirada.</p>
         <ul>
           <li><strong>Sacrificio de tiempo:</strong> Para acciones a las que es posible dedicar tiempo. Esto es, reducir la dificultad a cambio de que a la acción se le dedique más tiempo, gastando toda una escena entera en conseguirla.</li>
-          <li><strong>Sacrificio de salud:</strong> Para acciones que conllevan desgaste físico. Haz una tirada de daño y retira los dados que saquen un 5 o más. Si no sale ningún daño, se genera una etiqueta perjudicial coherente con la situación.</li>
+          <li><strong>Sacrificio de salud:</strong> Para acciones que conllevan desgaste físico. Haz una tirada de daño y retira los dados que saquen un 5 o más. Si no sale ningún daño, se genera una Etiqueta perjudicial coherente con la situación.</li>
           <li><strong>Sacrificio de seguridad:</strong> Para acciones que pueden tener consecuencias peligrosas. Proporciona 1 Amenaza al Director a cambio de bajar la dificultad.</li>
         </ul>
       </section>
@@ -431,16 +455,28 @@
         <h2>6. Aspectos</h2>
         <p>Los tres aspectos que aportan bonificación o penalización y de los cuales dependen otras estadísticas son:</p>
         <ul>
-          <li><strong>INTELECTO:</strong> El pensamiento profundo, aprendizaje, memoria, creatividad, percepción y análisis. La cantidad de espacios de habilidades especiales del personaje se calculan a partir de este Aspecto.</li>
-          <li><strong>RENDIMIENTO:</strong> La fuerza, la resistencia, los reflejos y la coordinación. La reserva de Bienestar y los espacios de equipamiento del personaje se calculan a partir de este Aspecto.</li>
-          <li><strong>VÍNCULO:</strong> La interacción con otros seres vivos, el mundo y los misterios del universo. El número de asistencias que puede tener un personaje para apoyar a sus aliados se definen por este Aspecto.</li>
+          <li><strong>INTELECTO (INT):</strong> El pensamiento profundo, aprendizaje, memoria, creatividad, percepción y análisis. La cantidad de espacios de habilidades especiales del personaje se calculan a partir de este Aspecto.</li>
+          <li><strong>RENDIMIENTO (REN):</strong> La fuerza, la resistencia, los reflejos y la coordinación. La reserva de Bienestar y los espacios de equipamiento del personaje se calculan a partir de este Aspecto.</li>
+          <li><strong>VÍNCULO (VIN):</strong> La interacción con otros seres vivos, el mundo y los misterios del universo. El número de asistencias que puede tener un personaje para apoyar a sus aliados se definen por este Aspecto.</li>
         </ul>
-        <p>Reparte -1 y +3 entre los tres Aspectos. Se pueden obtener más nivel de Aspectos gastando 3 puntos de experiencia hasta un máximo de +4.</p>
+        <p>Durante la creación de personaje se asignarán unos bonificadores y penalizadores iniciales a los tres Aspectos (ver: CREAR PJ). Se pueden reconfigurar estos Aspectos gastando 2 puntos de experiencia añadiendo un +1 a un Aspecto a cambio de reducir -1 en otro (ver: GANAR Y GASTAR EXPERIENCIA).</p>
+        <p>El máximo bonificador que puede tener un Aspecto es +4 y el mínimo -4. Narrativamente, esto se traduce en:</p>
+        <ul>
+          <li><strong>+4:</strong> Extraordinario</li>
+          <li><strong>+3:</strong> Muy bueno</li>
+          <li><strong>+2:</strong> Bueno</li>
+          <li><strong>+1:</strong> Competente</li>
+          <li><strong>0:</strong> Mediocre</li>
+          <li><strong>-1:</strong> Deficiente</li>
+          <li><strong>-2:</strong> Malo</li>
+          <li><strong>-3:</strong> Muy malo</li>
+          <li><strong>-4:</strong> Terrible</li>
+        </ul>
       </section>
 
       <section id="habilidades">
         <h2>7. Habilidades Especiales</h2>
-        <p>Acciones que solo el personaje o alguien como él podría llevar a cabo y que no son habituales. Están basadas siempre en las etiquetas personales y, normalmente, precisan de una tirada de reto para activarse.</p>
+        <p>Acciones que solo el personaje o alguien como él podría llevar a cabo y que no son habituales. Están basadas siempre en las Etiquetas personales y, normalmente, precisan de una tirada de reto para activarse.</p>
         <p>Las Habilidades dependen de la imaginación del jugador y el Director. Tienen un nombre y una breve descripción y la tirada será del aspecto más pertinente al uso que se le dé a esa habilidad.</p>
         <div class="example-box">
           <strong>Ejemplos de Habilidad:</strong><br>
@@ -448,23 +484,38 @@
           - <em>Telepatía:</em> Lee y manipula el pensamiento y las emociones (por ejemplo: si lo usas para trastocar emociones usa VIN, si lo usas para buscar entre los recuerdos de alguien, usa INT).<br>
           - <em>Experto lanzador:</em> Permite lanzamientos en ángulos imposibles con crítico asegurado, usando, por ejemplo, tiradas de REN.
         </div>
+        <p>Hay objetos de equipamiento que pueden otorgar Habilidades especiales, llamadas <strong>Habilidades temporales</strong>, que se anotan en la ficha y pueden ser usadas mientras se siga equipando el objeto en cuestión.</p>
       </section>
 
       <section id="flujo">
         <h2>8. Flujo</h2>
-        <p>Cada arquetipo entra en flujo cuando concurren ciertas circunstancias o ejecutan ciertas acciones. Cuando se entra en Flujo, se debe elegir inmediatamente entre:</p>
+        <p>Cada arquetipo entra en flujo cuando concurren ciertas circunstancias o ejecutan ciertas acciones muy específicas. Cuando se entra en Flujo, se debe elegir inmediatamente entre:</p>
         <ul>
-          <li>Tira los dados de Bienestar que hayas perdido y recupera los dados que saquen 5 o más. Si no recuperas Bienestar, añade una etiqueta de estado beneficiosa temporal.</li>
-          <li>Restaura 1 etiqueta.</li>
+          <li>Tira los dados de Bienestar que hayas perdido y recupera los dados que saquen 5 o más. Si no recuperas Bienestar, añade una Etiqueta temporal beneficiosa.</li>
+          <li>Restaura 1 Etiqueta.</li>
           <li>Lleva a cabo una habilidad especial sin necesidad de tirada de forma inmediata.</li>
         </ul>
+        <div class="example-box">
+          <strong>Ejemplo de Flujo:</strong> Matadragones entra en Flujo cada vez que daña a un enemigo tipo monstruo.
+        </div>
+        <p>Jugar bien tu Flujo puede darte enormes ventajas.</p>
       </section>
 
       <section id="bienestar">
         <h2>9. Bienestar y Daño</h2>
-        <p>Crea una reserva de 4 dados + 1 extra por cada bonificador de Rendimiento.</p>
-        <p>Cada vez que un personaje vaya a recibir un daño, puede intentar reaccionar para evitarlo de alguna forma. Si lo consigue, no recibirá daño. Si no lo consigue, tirará tantos d6 como su reserva de Bienestar. Aquellos dados que tengan como resultado 5 o más (en caso de que sea un fracaso afortunado) o solo 6 (en caso de fracaso desafortunado), serán retirados haciendo que disminuya el Bienestar disponible. Si ningún dado se retira, se entiende que el personaje recibe una etiqueta de estado perjudicial en vez de daño o, si lo desea, puede reiniciar una etiqueta de estado del contrincante.</p>
-        <p>Algunas Habilidades especiales o situaciones permiten tirar por crítico, como cuando se ataca en sigilo y por la espalda. Esto significa que se harán dos tiradas de daño.</p>
+        <p>Tu Bienestar máximo está conformado de 4 corazones + 1 extra por cada bonificador de Rendimiento.</p>
+        
+        <h3>Tiradas de Daño</h3>
+        <p>Crea una reserva de dados igual a tu Bienestar actual (Bienestar máximo menos los daños sufridos).</p>
+        <p>Cada vez que un personaje vaya a recibir un daño, puede intentar reaccionar para evitarlo de alguna forma. Si lo consigue, no recibirá daño. Si fracasa, tirará tantos d6 como su reserva de Bienestar no dilapidado. Aquellos dados que tengan como resultado 5 o más (en caso de que sea un fracaso afortunado) o solo 6 (en caso de fracaso desafortunado), serán retirados haciendo que disminuya el Bienestar disponible. Si ningún dado se retira, se entiende que el personaje recibe una Etiqueta temporal perjudicial en vez de daño o, si lo desea, puede reiniciar una Etiqueta temporal del contrincante.</p>
+        <p>Se puede usar Etiquetas para añadir daño extra por cada etiqueta consumida después de hacer una tirada de daño.</p>
+
+        <h3>Críticos</h3>
+        <p>Los ataques Críticos, significa tirar dos veces por daño y se dan en las siguientes circunstancias:</p>
+        <ul>
+          <li><strong>Ataque desprevenido:</strong> Atacas con oculto o sigilosamente, consumiendo Etiquetas como «Escondido», «Sigiloso», «Magia de invisibilidad».</li>
+          <li><strong>Objetivo indefenso:</strong> Atacas a alguien que apenas se puede defender, consumiendo Etiquetas del objetivo como «Inmóvil», «Apresado», «Indefenso», «Atrapado».</li>
+        </ul>
         
         <h3>Recuperar Bienestar</h3>
         <p>Cada vez que te beneficies de un movimiento de curación o uses algún consumible que recupera salud, tira los dados descartados de tu reserva de Bienestar. Aquellos que tengan 5 o más se recuperan. En caso de dormir toda una noche o con un descanso similar, tirarás los dados descartados y reincorporarás todos los dados que saquen un 4 o más.</p>
@@ -474,16 +525,16 @@
         <p>Las escenas de descanso son escenas en las que el Director establece que es seguro y pertinente dormir. La escena de descanso tendrá estos efectos:</p>
         <ul>
           <li>El tiempo pasará (una escena equivalente a 8 horas).</li>
-          <li>Los personajes pierden 1 etiqueta de efecto de estado.</li>
-          <li>Los personajes recuperan Bienestar. Tirarán los dados faltantes de su reserva y recuperarán aquellos que saquen un 4 o más. Si no recuperan nada ganan una etiqueta de estado beneficiosa para el día o anulan una etiqueta de efecto de estado extra si así lo desean.</li>
-          <li>Los personajes recuperan todas las etiquetas agotadas.</li>
+          <li>Los personajes pierden 1 Etiqueta temporal.</li>
+          <li>Los personajes recuperan Bienestar. Tirarán los dados faltantes de su reserva y recuperarán aquellos que saquen un 4 o más. Si no recuperan nada ganan una Etiqueta temporal beneficiosa para el día o anulan una Etiqueta temporal extra si así lo desean.</li>
+          <li>Los personajes recuperan todas las Etiquetas agotadas.</li>
           <li>El Director pierde 1 Amenaza.</li>
         </ul>
       </section>
 
       <section id="asistencias">
         <h2>10. Asistencias</h2>
-        <p>El número de espacios de asistencias es 1 + tu bonificador de Vínculos. Las asistencias son acciones (definidas por verbos o frases) que explican con qué acciones tiende tu personaje a ayudar a otros. Esa acción puede ser cualquiera, pero aquí hay una lista con sugerencias:</p>
+        <p>El número de espacios de Asistencias es 1 + tu bonificador de Vínculos. Las asistencias son acciones (definidas por verbos o frases) que explican con qué acciones tiende tu personaje a ayuda a otros. Esa acción puede ser cualquiera, pero aquí hay una lista con sugerencias:</p>
         <ul>
           <li>Aconsejar emocionalmente</li>
           <li>Animar</li>
@@ -507,7 +558,7 @@
           <li>Señalar a un objetivo</li>
           <li>Vigilar las espaldas</li>
         </ul>
-        <p>Si un aliado tuyo está a punto de hacer una tirada y tu personaje está en posición de ayudarle (tiene que ser narrativamente viable), podrá escoger una de estas acciones de asistencia y justificar cómo la aplica a la tirada de su compañero. Podrá tirar su dado de fortuna y dejar ese resultado disponible para el aliado, que podrá decidir sustituir ese dado por cualquiera de los suyos, pudiendo así, incluso, tirar dos dados afortunados.</p>
+        <p>Si un aliado tuyo está a punto de hacer una tirada y tu personaje está en posición de ayudarle (tiene que ser narrativamente viable), podrá escoger una de estas acciones de asistencia y justificar cómo la aplica a la tirada de su compañero. Podrá tirar su dado de fortuna, aplicar su bonificador o penalizador de Vínculo y dejar ese resultado disponible para el aliado, que podrá decidir sustituir ese dado por cualquiera de los suyos, pudiendo incluso, tirar dos dados afortunados (el suyo más el dado de quien le asiste).</p>
       </section>
 
       <section id="relaciones">
@@ -531,30 +582,30 @@
         
         <h3>Categoría:</h3>
         <ul>
-          <li><strong>Cuerpo a cuerpo:</strong> Armas que se blanden, suelen tener distancias más cortas, aunque algunas de ellas pueden tener la etiqueta «Arrojable», que se puede consumir para lanzarlas a mayor distancia (por ejemplo, dagas o lanzas).</li>
+          <li><strong>Cuerpo a cuerpo:</strong> Armas que se blanden, suelen tener distancias más cortas, aunque algunas de ellas pueden tener la Etiqueta «Arrojable», que se puede consumir para lanzarlas a mayor distancia (por ejemplo, dagas o lanzas).</li>
           <li><strong>Proyectil:</strong> Armas que propulsan proyectiles a modo de munición a largas distancias. Las municiones se gastarán con cada disparo.</li>
-          <li><strong>Arrojadiza:</strong> Armas cuyo uso natural es ser arrojadas, perdiendo el arma en el proceso. Las armas arrojadas podrán ser recuperadas narrativamente tras el combate de forma automática o gastando el turno en recuperar las armas lanzadas a un objetivo ya caído. Es importante no confundir las armas arrojadizas con las armas con etiquetas «Arrojable» que solo estarán presentes en armas de Cuerpo a cuerpo.</li>
+          <li><strong>Arrojadiza:</strong> Armas cuyo uso natural es ser arrojadas, perdiendo el arma en el proceso. Las armas arrojadas podrán ser recuperadas narrativamente tras el combate de forma automática o gastando el turno en recuperar las armas lanzadas a un objetivo ya caído. Es importante no confundir las armas arrojadizas con las armas con Etiquetas «Arrojable» que solo estarán presentes en armas de Cuerpo a cuerpo.</li>
         </ul>
 
         <ul>
-          <li><strong>Etiquetas de daño:</strong> Aplastante (una maza), perforante (una flecha), cortante (una espada), abrasivo (un ácido), lacerante (un látigo), criogénico (un rayo de hielo), eléctrico (una descarga eléctrica), biológico (veneno), asfixiante (humo). Estas etiquetas pueden agotarse para eliminar interferencias y bonificar tiradas o perjudicarlas por parte del Director, pero también para aplicar efectos de estado con tiradas exitosas.</li>
+          <li><strong>Etiquetas de daño:</strong> Aplastante (una maza), perforante (una flecha), cortante (una espada), abrasivo (un ácido), lacerante (un látigo), criogénico (un rayo de hielo), eléctrico (una descarga eléctrica), biológico (veneno), asfixiante (humo). Estas Etiquetas pueden agotarse para eliminar interferencias y bonificar tiradas o perjudicarlas por parte del Director, pero también para aplicar efectos de estado (Etiquetas temporales) con tiradas exitosas.</li>
         </ul>
         <div class="example-box">
-          <strong>Ejemplo:</strong> Una pistola química con la etiqueta “abrasiva” puede facilitar una tirada de ataque contra un enemigo con armadura. O si la tirada es afortunada y la etiqueta no está agotada podrá aplicar la etiqueta de estado «Corroída» o similar para provocar que su armadura se quede sin puntos de defensa.
+          <strong>Ejemplo:</strong> Una pistola química con la etiqueta “abrasiva” puede facilitar una tirada de ataque contra un enemigo con armadura. O si la tirada es afortunada y la Etiqueta no está agotada podrá aplicar la Etiqueta temporal «Corroída» o similar para provocar que su armadura se quede sin puntos de defensa.
         </div>
-        <p>A mayor abundamiento, las etiquetas de estado están para informar del tipo de daño que provoca el arma, lo que es importante para gestionar resistencias, debilidades o inmunidades a ciertos tipos de daño. Estas etiquetas agotadas se reinician al inicio de cada escena o de cada ronda de combate y generan marcas de amenaza.</p>
-        <p><strong>Otras etiquetas:</strong> Pueden ser etiquetas sobre la atención que atraen o su discreción, su tamaño u otros calificativos. Estas etiquetas también se reinician al inicio de cada escena o de cada ronda de combate y generan marcas de amenaza. (Ejemplos: Discreta, ruidosa, arrojable, frágil, maldita, ostentosa, forjada por los dioses).</p>
+        <p>A mayores de esto, las Etiquetas temporales están para informar del tipo de daño que provoca el arma, lo que es importante para gestionar resistencias, debilidades o inmunidades a ciertos tipos de daño. Estas Etiquetas agotadas se reinician al inicio de cada escena o de cada ronda de combate y generan marcas de amenaza.</p>
+        <p><strong>Otras Etiquetas:</strong> Pueden ser Etiquetas sobre la atención que atraen o su discreción, su tamaño u otros calificativos. Estas Etiquetas también se reinician al inicio de cada escena o de cada ronda de combate y generan marcas de amenaza. (Ejemplos: Discreta, Ruidosa, Arrojable, Frágil, Maldita, Ostentosa, Forjada por los Dioses).</p>
         <p><strong>Bonif. Daño:</strong> Estos bonificadores (+1, +2) implican que, antes de tirar por daño, los personajes afectados deben borrar tantos corazones de su reserva de bienestar como bonificadores de daño tenga el arma que los ha afectado.</p>
-        <p><strong>Habilidad Temporal:</strong> Algunas armas otorgan habilidades especiales que se añadirán a tu lista de Habilidades Temporales. Estas habilidades están inspiradas en alguna de las etiquetas del arma.</p>
+        <p><strong>Habilidad temporal:</strong> Algunas armas otorgan habilidades especiales que se añadirán a tu lista de Habilidades Temporales. Estas habilidades están inspiradas en alguna de las Etiquetas del arma.</p>
 
         <h3>Atavíos</h3>
-        <p><strong>Etiquetas:</strong> Etiquetas diversas que pueden indicar desde cómo influye el atavío en la apariencia del personaje hasta qué tipo de daño resiste más o es más débil, entre otras. Estas etiquetas se reinician al inicio de cada Escena o ronda de combate y generan marcas de amenaza. (Ejemplos: Elegante, inquietante, metálica, ligera, esotérica…).</p>
+        <p><strong>Etiquetas:</strong> Etiquetas diversas que pueden indicar desde cómo influye el atavío en la apariencia del personaje hasta qué tipo de daño resiste más o es más débil, entre otras. Estas Etiquetas se reinician al inicio de cada Escena o ronda de combate y generan marcas de amenaza. (Ejemplos: Elegante, inquietante, metálica, ligera, esotérica…).</p>
         <p><strong>Puntos de defensa:</strong> Cada punto de defensa de un atavío puede ser agotado para evitar reducir en uno un punto de bienestar. Se reinician en cada ronda de combate o pulso narrativo.</p>
-        <p><strong>Habilidad Temporal:</strong> Algunos atavíos otorgan habilidades especiales que se añadirán a tu lista de Habilidades Temporales.</p>
+        <p><strong>Habilidad Temporal:</strong> Algunos atavíos otorgan Habilidades especiales que se añadirán a tu lista de Habilidades temporales.</p>
 
         <h3>Accesorios</h3>
-        <p><strong>Etiquetas:</strong> Los accesorios poseen una sola etiqueta que se reinicia en cada escena o ronda de combate y generan marcas de amenaza. Los accesorios ocupan solo medio espacio de equipamiento. (Ejemplo: brillante, lujoso, impermeable, moderno).</p>
-        <p><strong>Habilidad Temporal:</strong> Algunos accesorios otorgan habilidades especiales que se añadirán a tu lista de Habilidades Temporales.</p>
+        <p><strong>Etiquetas:</strong> Los accesorios poseen una sola Etiqueta que se reinicia en cada escena o ronda de combate y generan marcas de amenaza. Los accesorios ocupan solo medio espacio de equipamiento. (Ejemplo: brillante, lujoso, impermeable, moderno).</p>
+        <p><strong>Habilidad Temporal:</strong> Algunos accesorios otorgan habilidades especiales que se añadirán a tu lista de Habilidades temporales.</p>
       </section>
 
       <section id="inventario">
@@ -562,8 +613,16 @@
         <p>No tiene límite ni espacios concretos, aquí van los consumibles, objetos clave y herramientas.</p>
         <ul>
           <li><strong>Objetos clave:</strong> Estos objetos son necesarios para avanzar en la aventura, aportan información o permiten hacer una acción específica como abrir una puerta o activar un mecanismo.</li>
-          <li><strong>Consumibles:</strong> Objetos que tienen una o más etiquetas. Agotar una sola de ellas es agotar todo el objeto y hacer que desaparezca, a cambio, estas etiquetas no generan marcas de amenaza.</li>
-          <li><strong>Herramientas:</strong> Objetos con una sola etiqueta permanente y que nunca se agota, pero son etiquetas muy específicas. Usar la etiqueta, aunque no se agote, genera marcas de amenaza. <br><em>Por ejemplo: Sierra: Corta madera. Alicates: Corta cables y alambres. Ganzúa: Descerraja puertas.</em></li>
+          <li><strong>Consumibles:</strong> Objetos que generan un efecto inmediato al ser consumidos. Este efecto se resumirá en su descripción.
+            <div class="example-box">
+              <strong>Ejemplo:</strong> Semilla curativa: Recupera salud. Ejecuta una tirada de Curación.
+            </div>
+          </li>
+          <li><strong>Herramientas:</strong> Útiles que ayudan en las acciones. Si la tirada de reto tiene relación con el objeto, el jugador podrá repetir su tirada de reto y quedarse con el mejor resultado. Si la herramienta no es una herramienta común o conocida, el director tendrá que definir para qué sirve.
+            <div class="example-box">
+              <strong>Ejemplo:</strong> Una llave inglesa, podría ayudar en una tirada de reto de INT para intentar arreglar un mecanismo, permitiendo al personaje tirar dos veces y quedarse con el mejor resultado.
+            </div>
+          </li>
         </ul>
       </section>
 
@@ -573,10 +632,10 @@
         <p>El Director puede acumular marcas de amenaza cada vez que:</p>
         <ul>
           <li>Un jugador saca un resultado de 3 o menos en un reto.</li>
-          <li>Cada vez que un jugador agota una o más etiquetas para bajar la dificultad de las tiradas o generar giros narrativos.</li>
+          <li>Cada vez que un jugador agota una o más Etiquetas para bajar la dificultad de las tiradas o generar giros narrativos.</li>
         </ul>
-        <p>Cuando el Director acumula tantas marcas como jugadores en juego, recibe una Amenaza. Puede gastar esta Amenaza para agotar etiquetas de PJ, PNJ, de equipamiento, consumibles, herramientas, de estados y de escena para dificultar las tiradas de reto o crear giros narrativos en su contra.</p>
-        <p>Las etiquetas de estado son las etiquetas favoritas para generar caos y se reinician en cada escena o ronda de combate, así que es importante librarse de ellas rápido.</p>
+        <p>Cuando el Director acumula tantas marcas como jugadores en juego, recibe una Amenaza. Puede gastar esta Amenaza para agotar Etiquetas personales/temporales y de equipamiento (de cualquier personaje) o Etiquetas de Escena para dificultar las tiradas de reto o crear giros narrativos en su contra.</p>
+        <p>Las Etiquetas temporales son las Etiquetas favoritas para generar caos y se reinician en cada escena o ronda de combate, así que es importante librarse de ellas rápido.</p>
       </section>
 
       <section id="riqueza">
@@ -590,7 +649,7 @@
           <li><strong>Rico (riqueza 3):</strong> Comienzas con 3 puntos de riqueza, equivalente a mercancías raras. Añade un espacio de fragmento de experiencia (6 espacios en total) a tu reserva de experiencia.</li>
           <li><strong>Magnate (riqueza 4):</strong> Comienzas con 4 puntos de riqueza, equivalente a mercancías únicas. Añade 2 espacios de fragmento de experiencia a tu reserva de experiencia (7 espacios en total).</li>
         </ul>
-        <p>Cada vez que quieras adquirir una mercancía, el director te dirá si es una mercancía común (valor 1), poco común (valor 2), rara (valor 3) o única (valor 4). Podrás adquirirla si tu nivel de riqueza es equivalente a la mercancía. Tras adquirirla el nivel de riqueza bajará en 1. Si tu nivel de riqueza actual no es equivalente a la mercancía, no podrás adquirirla. Por fortuna, siempre podrás compensar lo restante con consumibles valiosos (normalmente billetes, monedas, gemas…) cuyas etiquetas especifican un valor de riqueza. Agotar estas etiquetas, agota el consumible, pero permite aumentar tu nivel de riqueza para alcanzar el valor de la mercancía y adquirirla. <br><em>Ejemplos: Puñado de monedas: Riqueza 1, Gema: Riqueza 3, Fajo de Billetes: Riqueza 2.</em></p>
+        <p>Cada vez que quieras adquirir una mercancía, el director te dirá si es una mercancía común (valor 1), poco común (valor 2), rara (valor 3) o única (valor 4). Podrás adquirirla si tu nivel de riqueza es equivalente a la mercancía. Tras adquirirla el nivel de riqueza bajará en 1. Si tu nivel de riqueza actual no es equivalente a la mercancía, no podrás adquirirla. Por fortuna, siempre podrás compensar lo restante con consumibles valiosos (normalmente billetes, monedas, gemas…) cuyas Etiquetas especifican un valor de riqueza. Agotar estas Etiquetas, agota el consumible, pero permite aumentar tu nivel de riqueza para alcanzar el valor de la mercancía y adquirirla. <br><em>Ejemplos: Puñado de monedas: Riqueza 1, Gema: Riqueza 3, Fajo de Billetes: Riqueza 2.</em></p>
         <p>Esto no impide que tus puntos de riqueza bajen en uno igualmente tras la compra. Los puntos de riqueza se reinician por completo al inicio de cada sesión de juego.</p>
 
         <h3>Trueque</h3>
@@ -603,21 +662,35 @@
       <section id="peligro">
         <h2>16. Situaciones de Peligro</h2>
         <p>Las situaciones de peligro es cuando los personajes se confrontan a riesgos que pueden afectar a su bienestar o acabar con su vida. Comúnmente, estas situaciones los enfrentan a otros personajes antagonistas y contrincantes. Cuando el director declara una situación de peligro, cada segundo cuenta. La escena se dividirá en rondas y cada ronda, en turnos.</p>
+        
+        <h3>Alternancia y Rondas</h3>
         <p>Antes de cada turno, se tirarán el dado de fortuna y el de infortunio. El dado que salga mayor es el que marca si actúa alguien del bando de los PJ o del bando enemigo a continuación. Tras el turno de esa persona, se volverá a tirar los dados y así sucesivamente hasta que no queden más PJ o PNJ por actuar. Entonces se declara la siguiente ronda y se repite el proceso. Si los dos dados salen iguales, se volverá a tirar.</p>
-        <p>En su turno, cada personaje tiene una actuación. La actuación es una acción o conjunto de acciones complementarias que, narrativamente, no podrían ejecutarse en un tiempo superior a cinco segundos. No se puede atacar más de una vez por turno. Moverse por terrenos difíciles vale por el doble de grados de distancia.</p>
+
+        <h3>Grados de distancia</h3>
+        <p>En situaciones de peligro la distancia entre personajes y peligros es importante. Estas tienen una correlación con el Alcance descrito previamente en las Armas:</p>
+        <ul>
+          <li><strong>Distancia cercana:</strong> En un tablero, dos figuras que se tocan.</li>
+          <li><strong>Distancia medio:</strong> En un tablero, dos figuras que se separan lo equivalente al alto de un naipe.</li>
+          <li><strong>Distancia lejana:</strong> En un tablero, dos figuras distanciadas por el largo de un folio.</li>
+          <li><strong>Distancia muy lejana:</strong> En un tablero, dos figuras separadas entre sí igual al largo de dos folios.</li>
+        </ul>
+
+        <h3>Actuaciones</h3>
+        <p>En su turno, cada personaje tiene una actuación. La actuación es una acción o conjunto de acciones complementarias que, narrativamente, no podrían ejecutarse en un tiempo superior a cinco segundos. No se puede atacar más de una vez por turno.</p>
         <p><strong>Referencia no vinculante de lo que se podría hacer en un turno:</strong></p>
         <ul>
-          <li>Llevar a cabo una acción para recuperarse de un estado.</li>
+          <li>Llevar a cabo una acción para recuperarse de una Etiqueta temporal.</li>
           <li>Moverse tres grados de distancia.</li>
           <li>Rebuscar en el inventario y consumir o usar algo de él.</li>
           <li>Moverse dos grados de distancia y atacar con un arma ligera o hacer una acción rápida, o cualquier combinación entre estas.</li>
           <li>Moverse un grado de distancia y atacar con un arma pesada.</li>
         </ul>
+        <p><strong>IMPORTANTE:</strong> Moverse por terrenos difíciles vale por el doble de grados de distancia.</p>
       </section>
 
       <section id="reacciones">
         <h2>17. Reacciones</h2>
-        <p>Siempre que se vaya a recibir un perjuicio se puede reaccionar. Si se reacciona a una acción dañina y no se tiene éxito, es posible que se tenga que tirar por Bienestar. La tirada de Bienestar cambia, dependiendo de si se obtiene un fracaso afortunado o desafortunado (ver BIENESTAR para más información). Hay efectos de estado y otras etiquetas que se pueden agotar para impedir que un personaje reaccione, esto significará que su reacción es similar a un fracaso desafortunado en su reacción.</p>
+        <p>Siempre que se vaya a recibir un perjuicio se puede reaccionar. Si se reacciona a una acción dañina y no se tiene éxito, es posible que se tenga que tirar por Bienestar. La tirada de Bienestar cambia, dependiendo de si se obtiene un fracaso afortunado o desafortunado (ver BIENESTAR para más información). Hay Etiquetas que se pueden agotar para impedir que un personaje reaccione, esto significará que su reacción es similar a un fracaso desafortunado en su reacción.</p>
       </section>
 
       <section id="crear-pj">
@@ -626,18 +699,18 @@
         <p><strong>Sigue estos pasos para crear a tu personaje:</strong></p>
         <ul>
           <li><strong>Elige un concepto:</strong> Es una frase que describa qué tiene de especial tu personaje y que lo defina. <em>(Por ejemplo: «Una vampiresa motorista que atraviesa Texas a medianoche en busca de quien la convirtió»)</em>.<br>
-          El concepto puede cambiar por circunstancias de la historia, acciones y decisiones del personaje. Cuando es así, las etiquetas personales asociadas a este concepto también pueden mutar.<br>
+          El concepto puede cambiar por circunstancias de la historia, acciones y decisiones del personaje. Cuando es así, las Etiquetas personales asociadas a este concepto también pueden mutar.<br>
           <em>Ejemplo:</em> La vampiresa del ejemplo anterior encuentra a su creador, que resulta ser el líder de una banda que protege a los mortales de las criaturas de la noche y decide unirse. Ahora es una «Vampiresa cazadora de monstruos, que protege Texas en la noche».</li>
-          <li><strong>Elige un origen:</strong> ¿De dónde procede tu personaje y qué acontecimiento ha marcado su pasado? Defínelo en una frase. <em>(Por ejemplo: Hija de un tabernero del ghetto orco en la ciudad condal)</em>.</li>
+          <li><strong>Elige un origen:</strong> ¿De dónde procede tu personaje y qué acontecimiento ha marcado su pasado? Defínelo en una frase. <em>(Por ejemplo: Hija de un tabernero del gueto orco en la ciudad condal)</em>.</li>
           <li><strong>Elige sus circunstancias:</strong> ¿A qué se dedica en el presente este personaje? Defínelo en una frase. <em>(Por ejemplo: Es una miliciana que se dedica a atrapar a magos rebeldes y llevarlos ante la justicia)</em>.<br>
-          Las circunstancias pueden cambiar por circunstancias de la historia, acciones y decisiones del personaje. Cuando es así, las etiquetas personales asociadas a estas circunstancias también pueden mutar.<br>
+          Las circunstancias pueden cambiar por circunstancias de la historia, acciones y decisiones del personaje. Cuando es así, las Etiquetas personales asociadas a estas circunstancias también pueden mutar.<br>
           <em>Ejemplo:</em> Es una antigua cazadora de magos que ahora protege al hechicero al que ama.</li>
           <li><strong>Elige una meta vital:</strong> ¿Qué es lo que busca o desea conseguir? Defínelo en una frase. <em>(Por ejemplo: Conseguir ascender en la corporación para llegar a ser director ejecutivo)</em>.<br>
-          La meta de un personaje puede cambiar por circunstancias de la historia, acciones y decisiones del personaje. Cuando es así, las etiquetas personales asociadas a esa meta también pueden mutar.</li>
-          <li><strong>Escribe las etiquetas:</strong> Escoge una etiqueta basada en el concepto, una en el origen, una en sus circunstancias y una en su meta. La última etiqueta definirá su personalidad. <em>(Por ejemplo: Si tomamos el concepto del paso 1. Podríamos sacar las etiquetas: Vampiresa y Motera, o quizás No Muerta y Viajera)</em>.<br>
-          Estas etiquetas pueden desaparecer, cambiar o añadirse nuevas a lo largo de la crónica según lo que acontezca en la historia o si las circunstancias, metas o concepto del personaje cambian.</li>
-          <li><strong>Reparte:</strong> +3 y -1 entre los tres Aspectos: Rendimiento (REN), Vínculo (VIN), Intelecto (INT).</li>
-<li>OPCIONAL: Añade un +1 extra a un de tus Aspectos, siempre que recibas un -1 a otro Aspecto a cambio. Ningún Aspecto puede tener un bonificador superior a 3 en la creación de personaje.</li>
+          La meta de un personaje puede cambiar por circunstancias de la historia, acciones y decisiones del personaje. Cuando es así, las Etiquetas personales asociadas a esa meta también pueden mutar.</li>
+          <li><strong>Escribe las Etiquetas:</strong> Escoge una Etiqueta basada en el concepto, una en el origen, una en sus circunstancias y una en su meta. La última Etiqueta definirá su personalidad. <em>(Por ejemplo: Si tomamos el concepto del paso 1. Podríamos sacar las Etiquetas: Vampiresa y Motera, o quizás No Muerta y Viajera)</em>.<br>
+          Estas Etiquetas pueden desaparecer, cambiar o añadirse nuevas a lo largo de la crónica según lo que acontezca en la historia o si las circunstancias, metas o concepto del personaje cambian.</li>
+          <li><strong>Reparte:</strong> +2 y -1 entre los tres Aspectos: Rendimiento (REN), Vínculo (VIN), Intelecto (INT).</li>
+          <li><strong>OPCIONAL:</strong> Añade un +1 extra a uno de tus Aspectos, siempre que recibas un -1 a otro Aspecto a cambio. Ningún Aspecto puede tener un bonificador superior a 3 en la creación de personaje.</li>
           <li><strong>Define las estadísticas secundarias:</strong>
             <ul>
               <li>Marca tantos corazones como bonificador REN +4.</li>
@@ -647,10 +720,10 @@
             </ul>
           </li>
           <li>Recibe una habilidad especial y una asistencia.</li>
-          <li>Ahora recibe 5 puntos de experiencia. Recuerda:
+          <li>Ahora recibe 4 puntos de experiencia. Recuerda:
             <ul>
-              <li><strong>3 XP:</strong> Añade un bonificador +1 a un Aspecto.</li>
               <li><strong>2 XP:</strong> Una nueva Habilidad especial o una nueva Asistencia.</li>
+              <li><strong>2 XP:</strong> Añade un bonificador +1 a un Aspecto a cambio de un penalizador -1 en otro Aspecto.</li>
               <li>Conservarás la XP no gastada.</li>
             </ul>
           </li>
@@ -668,7 +741,7 @@
       </section>
 
       <section id="experiencia">
-        <h2>19. Experiencia</h2>
+        <h2>19. Ganar y Gastar Experiencia</h2>
         <p>Cinco fragmentos de experiencia generan un punto de experiencia. Por cada punto de riqueza, el personaje añade un espacio de fragmento de experiencia más, haciendo más difícil adquirir puntos de experiencia.</p>
         <p><strong>Se consigue un fragmento de experiencia:</strong></p>
         <ul>
@@ -679,14 +752,14 @@
         </ul>
         <p><strong>Con los puntos de experiencia puedes mejorar a tu personaje:</strong></p>
         <ul>
-          <li><strong>Mejorar Habilidades especiales:</strong> 1 punto. Permite potenciar o mejorar una habilidad que ya tienes, discutiendo con el director cuál puede ser ese avance.</li>
+          <li><strong>Mejorar Habilidades especiales:</strong> 1 punto. Permite potenciar o mejorar una habilidad que ya tienes, discutiendo con el director cuál puede ser ese avance. Cada Habilidad solo se puede mejorar una vez.</li>
           <li><strong>Olvidar Habilidades Especiales:</strong> 1 punto. Deja libre un espacio de Habilidad.</li>
           <li><strong>Olvidar Asistencias:</strong> 1 punto. Deja libre un espacio de Asistencia.</li>
-          <li><strong>Adquirir una nueva Habilidad Especial:</strong> 2 puntos. Si tienes un espacio de habilidad libre, puedes adquirir una nueva habilidad especial coherente con tus etiquetas, tu concepto y tu trasfondo. Lo mismo si tienes espacios de Asistencia libre.</li>
-          <li><strong>Adquirir una nueva Asistencia:</strong> Si tienes un espacio de asistencia libre, puedes adquirir una nueva asistencia coherente con tus etiquetas, tu concepto y tu trasfondo.</li>
-          <li><strong>Subir un Aspecto en +1:</strong> 3 puntos. Aumentar los bonificadores de los Aspectos también aumenta otras estadísticas, como espacios de equipamiento, de habilidad, asistencias, puntos de Bienestar…</li>
+          <li><strong>Adquirir una nueva Habilidad Especial:</strong> 2 puntos. Si tienes un espacio de habilidad libre, puedes adquirir una nueva habilidad especial coherente con tus Etiquetas, tu concepto y tu trasfondo. Lo mismo si tienes espacios de Asistencia libre.</li>
+          <li><strong>Adquirir una nueva Asistencia:</strong> Si tienes un espacio de asistencia libre, puedes adquirir una nueva asistencia coherente con tus Etiquetas, tu concepto y tu trasfondo.</li>
+          <li><strong>Modificar Aspectos:</strong> 2 puntos. Aumentar en +1 un Aspecto y reducir en -1 otro Aspecto. Al cambiar los Aspectos, tendrás que modificar espacios de equipamiento, de habilidad, asistencias, puntos de Bienestar… Todas las Habilidades o Asistencias que estuvieran recogidas en espacios de Habilidades o Asistencias inutilizados, permanecerán en ellos, sin poder usarse hasta que estos espacios vuelvan a estar activos tras volver a modificar el Aspecto relacionado. Sin embargo, el Equipamiento que estuviera en espacios de Equipamiento inutilizados, se guardará en el Inventario.</li>
         </ul>
-        <p>Recuerda que las etiquetas personales se ganan, transforman o pierden de forma narrativa, por decisión del Director, gracias a la reputación o títulos que ganes, los logros obtenidos y las acciones destacadas que lleves a cabo a lo largo de la historia, no se pueden adquirir con XP.</p>
+        <p>Recuerda que las Etiquetas personales se ganan, transforman o pierden de forma narrativa, por decisión del Director, gracias a la reputación o títulos que ganes, los logros obtenidos y las acciones destacadas que lleves a cabo a lo largo de la historia, no se pueden adquirir con XP.</p>
       </section>
 
       <section id="crear-pnj">
@@ -703,12 +776,12 @@
             </ul>
           </li>
           <li>Escribe un concepto para el PNJ, en un par de frases que resuman quiénes son, qué hacen, qué quieren conseguir y qué relación tienen con los personajes o la historia principal.<br><em>Por ejemplo: Un miembro destacado de la nobleza que celebra el baile de máscaras anual para ganarse el favor del rey y que detesta al PNJ porque arruinó su última fiesta.</em></li>
-          <li>Añade etiquetas:
+          <li>Añade Etiquetas:
             <ul>
-              <li><strong>Comparsa:</strong> 1 etiqueta.</li>
-              <li><strong>Relevante:</strong> 2 etiquetas.</li>
-              <li><strong>Destacado:</strong> 4 etiquetas.</li>
-              <li><strong>Principal:</strong> 6 etiquetas.</li>
+              <li><strong>Comparsa:</strong> 1 Etiqueta.</li>
+              <li><strong>Relevante:</strong> 2 Etiqueta.</li>
+              <li><strong>Destacado:</strong> 4 Etiquetas.</li>
+              <li><strong>Principal:</strong> 6 Etiquetas.</li>
             </ul>
           </li>
           <li>Regula las Estadísticas: En los PNJ los Aspectos (REN, INT, VIN) no tienen bonificadores, sino que simplemente un indicador (bajo, alto, muy alto) que ayuden al Director a definir la dificultad de la tirada contra estos personajes dependiendo de cuáles sean sus acciones o reacciones.<br>
@@ -743,7 +816,7 @@
               <li><strong>Principal:</strong> 3 a 4 piezas de equipamiento poco comunes (valor 2) o raras (valor 3), entre ellas, siempre ha de haber una única (valor 4).</li>
             </ul>
           </li>
-          <li>Añade otro botín en sus bolsillos para cuando los personajes sean robados o vencidos. Los PNJ también podrán echar mano de esos objetos, si quieren. El botín suele ser consumibles, incluidos consumibles valiosos (con etiquetas de riqueza), objetos clave y herramientas.
+          <li>Añade otro botín en sus bolsillos para cuando los personajes sean robados o vencidos. Los PNJ también podrán echar mano de esos objetos, si quieren. El botín suele ser consumibles, incluidos consumibles valiosos (con Etiquetas de riqueza), objetos clave y herramientas.
             <ul>
               <li><strong>Comparsa y Relevante:</strong> 1 a 2 piezas de botín comunes (valor 1).</li>
               <li><strong>Destacado:</strong> 2 a 3 piezas de botín poco comunes y raras (valor 2-3).</li>
@@ -788,3 +861,4 @@
   </script>
 </body>
 </html>
+```[cite: 10, 11, 12]
