@@ -1225,7 +1225,8 @@
       position: fixed;
       bottom: 140px;
       right: 25px;
-      width: 330px;
+      width: 350px;
+      max-width: calc(100vw - 24px);
       background: #1e293b;
       color: white;
       border-radius: 10px;
@@ -1272,15 +1273,16 @@
     }
     .dice-tab {
       flex: 1;
-      padding: 8px 3px;
+      padding: 8px 2px;
       text-align: center;
-      font-size: 0.62rem;
+      font-size: 0.56rem;
       font-weight: 600;
       color: #94a3b8;
       background: transparent;
       border: none;
       cursor: pointer;
       transition: all 0.2s;
+      line-height: 1.2;
     }
     .dice-tab.active {
       color: #38bdf8;
@@ -1357,6 +1359,12 @@
       background: #0f172a;
       color: #ffffff;
       border: 1px solid #475569;
+    }
+
+    .d6-red {
+      background: #dc2626;
+      color: #ffffff;
+      border: 1.5px solid #fca5a5;
     }
 
     .roll-btn-container {
@@ -1633,7 +1641,7 @@
   <div id="conceptRandomizerModal">
     <div class="concept-modal-header" id="conceptModalHeader">
       <span>RANDOMIZADOR DE CONCEPTO</span>
-      <button class="concept-modal-close" onclick="closeConceptRandomizer(event)" title="Cerrar">×</button>
+      <button type="button" class="concept-modal-close" onclick="closeConceptRandomizer(event)" title="Cerrar">×</button>
     </div>
     <div class="concept-modal-body">
       <div class="concept-phrase-box" id="conceptRandomPhrase">Pulsa «Randomizar» para generar un concepto...</div>
@@ -1668,6 +1676,7 @@
       <button class="dice-tab" onclick="switchDiceTab(1)">Asistencia</button>
       <button class="dice-tab" onclick="switchDiceTab(2)">Tiradas daño</button>
       <button class="dice-tab" onclick="switchDiceTab(3)">Tiradas curación</button>
+      <button class="dice-tab" onclick="switchDiceTab(4)">Supervivencia</button>
     </div>
 
     <!-- PESTAÑA 1: TIRADA DE RETO -->
@@ -1715,7 +1724,7 @@
 
     </div>
 
-    <!-- PESTAÑA 2: ASISTENCIA | SUPERVIVENCIA -->
+    <!-- PESTAÑA 2: ASISTENCIA -->
     <div class="dice-tab-content" id="diceTab1">
       <div class="dice-container">
         <div class="d6 d6-white" id="diceSingle" onclick="rollSingleDice()" title="Clic para tirar">-</div>
@@ -1723,6 +1732,7 @@
       <button class="roll-btn" onclick="rollSingleDice()">🎲 Tirar Dado</button>
       <div>
         <div class="dice-result-title" id="singleResultTitle" style="color: #38bdf8;">Resultado: -</div>
+        <div class="dice-sub-status" id="singleModStatus" style="color: #cbd5e1;"></div>
       </div>
     </div>
 
@@ -1768,6 +1778,18 @@
         <div class="dice-result-title" id="healingResultTitle" style="color: #94a3b8;">Curación: -</div>
         <div class="dice-sub-status" id="healingSubStatus" style="color: #cbd5e1;"></div>
         <div class="dice-extra-info" id="healingExtraInfo" style="color: #cbd5e1;"></div>
+      </div>
+    </div>
+
+    <!-- PESTAÑA 5: SUPERVIVENCIA -->
+    <div class="dice-tab-content" id="diceTab4">
+      <div class="dice-container">
+        <div class="d6 d6-red" id="diceSurvival" onclick="rollSurvivalDice()" title="Clic para tirar d6 de Supervivencia">-</div>
+      </div>
+      <button class="roll-btn" style="background: #dc2626;" onclick="rollSurvivalDice()">💀 Tirar Supervivencia</button>
+      <div>
+        <div class="dice-result-title" id="survivalResultTitle" style="color: #94a3b8;">Supervivencia: -</div>
+        <div class="dice-sub-status" id="survivalSubStatus" style="color: #cbd5e1;"></div>
       </div>
     </div>
 
@@ -3554,6 +3576,8 @@
 
         writeLocalSheetStorage();
         resetRetoTabState();
+        resetSingleTabState();
+        resetSurvivalTabState();
         updateDamageDiceDisplay();
         updateHealingDiceDisplay();
         updateDriveStatusSummary('Ficha nueva en blanco');
@@ -3864,6 +3888,8 @@
       modal.style.display = willOpen ? 'flex' : 'none';
       if (willOpen) {
         resetRetoTabState();
+        resetSingleTabState();
+        resetSurvivalTabState();
         updateDamageDiceDisplay();
         updateHealingDiceDisplay();
       }
@@ -3890,8 +3916,10 @@
       });
 
       if (tabIndex === 0) resetRetoTabState();
+      if (tabIndex === 1) resetSingleTabState();
       if (tabIndex === 2) updateDamageDiceDisplay();
       if (tabIndex === 3) updateHealingDiceDisplay();
+      if (tabIndex === 4) resetSurvivalTabState();
     }
 
     function resetRetoTabState() {
@@ -3922,6 +3950,30 @@
       }
       if (subEl) subEl.innerText = '';
       if (extraEl) extraEl.innerText = '';
+    }
+
+    function resetSingleTabState() {
+      const diceEl = document.getElementById('diceSingle');
+      const titleEl = document.getElementById('singleResultTitle');
+      const modEl = document.getElementById('singleModStatus');
+      if (diceEl) diceEl.innerText = '-';
+      if (titleEl) {
+        titleEl.innerText = 'Resultado: -';
+        titleEl.style.color = '#38bdf8';
+      }
+      if (modEl) modEl.innerText = '';
+    }
+
+    function resetSurvivalTabState() {
+      const diceEl = document.getElementById('diceSurvival');
+      const titleEl = document.getElementById('survivalResultTitle');
+      const subEl = document.getElementById('survivalSubStatus');
+      if (diceEl) diceEl.innerText = '-';
+      if (titleEl) {
+        titleEl.innerText = 'Supervivencia: -';
+        titleEl.style.color = '#94a3b8';
+      }
+      if (subEl) subEl.innerText = '';
     }
 
     function getSheetStatModifier(statKey) {
@@ -4094,8 +4146,42 @@
 
     function rollSingleDice() {
       const val = Math.floor(Math.random() * 6) + 1;
+      const vinMod = getSheetStatModifier('VIN');
+      const finalVal = val + vinMod;
+
       document.getElementById('diceSingle').innerText = val;
-      document.getElementById('singleResultTitle').innerText = "Resultado: " + val;
+      const titleEl = document.getElementById('singleResultTitle');
+      const modEl = document.getElementById('singleModStatus');
+
+      titleEl.innerText = "Resultado: " + finalVal;
+      if (vinMod !== 0) {
+        const sign = vinMod > 0 ? '+' : '-';
+        modEl.innerText = `Dado: ${val} ${sign} ${Math.abs(vinMod)} (VIN)`;
+        modEl.style.color = vinMod > 0 ? '#22c55e' : '#f87171';
+      } else {
+        modEl.innerText = "";
+      }
+    }
+
+    function rollSurvivalDice() {
+      const val = Math.floor(Math.random() * 6) + 1;
+      const diceEl = document.getElementById('diceSurvival');
+      const titleEl = document.getElementById('survivalResultTitle');
+      const subEl = document.getElementById('survivalSubStatus');
+
+      if (val === 6) {
+        diceEl.innerText = "💀";
+        titleEl.innerText = "HAS MUERTO";
+        titleEl.style.color = "#ef4444";
+        subEl.innerText = "Salió 6 en el d6 de Supervivencia";
+        subEl.style.color = "#fca5a5";
+      } else {
+        diceEl.innerText = val;
+        titleEl.innerText = "Un suceso te salva la vida.";
+        titleEl.style.color = "#22c55e";
+        subEl.innerText = `Salió ${val} (no salió 6)`;
+        subEl.style.color = "#cbd5e1";
+      }
     }
 
     // --- LÓGICA DE DAÑO, CURACIÓN Y BIENESTAR CON SNAPSHOTS ---
