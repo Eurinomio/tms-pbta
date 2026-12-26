@@ -1535,7 +1535,6 @@
     color: #38bdf8;
   }
 
-  /* Modo desplegable / pestaña activado en entorno móvil o pantalla estrecha */
   .tms-fixed-nav.is-mobile-env {
     flex-direction: column;
     align-items: stretch;
@@ -1822,7 +1821,6 @@
       <button class="dice-tab" onclick="switchDiceTab(4)">Supervivencia</button>
     </div>
 
-    <!-- PESTAÑA 1: TIRADA DE RETO -->
     <div class="dice-tab-content active" id="diceTab0">
       <div class="dice-container">
         <div class="d6 d6-white" id="diceWhite" onclick="rollRetoDice()" title="Clic para tirar">-</div>
@@ -1846,28 +1844,23 @@
         <div class="dice-extra-info" id="retoExtraInfo"></div>
       </div>
 
-      <!-- SUB-VENTANA FLOTANTE DE ASISTENCIA INTERACTIVA -->
       <div id="asistenciaSubModal">
         <button class="asistencia-close-btn" onclick="closeAsistenciaSubModal()">✕</button>
         <div style="font-family: 'Cinzel', serif; font-size: 0.8rem; color: #38bdf8; font-weight: 700;" id="asistenciaPromptText">ELIGE EL DADO A SUSTITUIR:</div>
 
-        <!-- Paso 1: Selección de iconos de dados -->
         <div class="dice-container" id="asistenciaDiceChoice">
           <div class="d6 d6-white" onclick="selectAsistenciaTarget('white')" title="Elegir Dado Blanco">B</div>
           <div class="d6 d6-black" onclick="selectAsistenciaTarget('black')" title="Elegir Dado Negro">N</div>
         </div>
 
-        <!-- Paso 2: Introducir número y confirmar -->
         <div id="asistenciaInputContainer" style="display: none; flex-direction: column; gap: 8px; align-items: center;">
           <span style="font-size: 0.75rem; color: #cbd5e1;" id="asistenciaTargetLabel">Dado seleccionado</span>
           <input type="number" id="asistenciaValueInput" min="1" max="6" value="6" style="width: 60px; text-align: center; font-size: 1.2rem; font-weight: 700; border-radius: 4px; border: 1px solid #38bdf8; background: #0f172a; color: white; outline: none;">
           <button class="roll-btn" style="background: #22c55e;" onclick="confirmAsistencia()">Confirmar Asistencia</button>
         </div>
       </div>
-
     </div>
 
-    <!-- PESTAÑA 2: ASISTENCIA -->
     <div class="dice-tab-content" id="diceTab1">
       <div class="dice-container">
         <div class="d6 d6-white" id="diceSingle" onclick="rollSingleDice()" title="Clic para tirar">-</div>
@@ -1879,18 +1872,15 @@
       </div>
     </div>
 
-    <!-- PESTAÑA 3: TIRADAS DE DAÑO -->
     <div class="dice-tab-content" id="diceTab2">
       <div id="damageMaxIndicator" style="font-size: 0.75rem; font-weight: 600; color: #38bdf8;">MAX: -</div>
       <div id="damageDiceContainer" class="dice-container"></div>
 
-      <!-- Botones de Acción Iniciales -->
       <div class="roll-btn-container" id="damageActionBtns">
         <button class="roll-btn" style="background: #ef4444;" onclick="rollDamage(false)">Daño desafortunado</button>
         <button class="roll-btn" style="background: #f59e0b;" onclick="rollDamage(true)">Daño afortunado</button>
       </div>
 
-      <!-- Botón Nueva Tirada (Sustituto) -->
       <div class="roll-btn-container" id="damageNewRollBtnContainer" style="display: none;">
         <button class="roll-btn" style="background: #0284c7;" onclick="resetDamageRoll()">🔄 Nueva tirada</button>
       </div>
@@ -1901,18 +1891,15 @@
       </div>
     </div>
 
-    <!-- PESTAÑA 4: TIRADAS DE CURACIÓN -->
     <div class="dice-tab-content" id="diceTab3">
       <div id="healingMaxIndicator" style="font-size: 0.75rem; font-weight: 600; color: #38bdf8;">MAX: -</div>
       <div id="healingDiceContainer" class="dice-container"></div>
 
-      <!-- Botones de Acción Iniciales -->
       <div class="roll-btn-container" id="healingActionBtns">
         <button class="roll-btn" style="background: #0d9488;" onclick="rollHealing(false)">Recuperación</button>
         <button class="roll-btn" style="background: #2563eb;" onclick="rollHealing(true)">Descanso</button>
       </div>
 
-      <!-- Botón Nueva Tirada (Sustituto) -->
       <div class="roll-btn-container" id="healingNewRollBtnContainer" style="display: none;">
         <button class="roll-btn" style="background: #0284c7;" onclick="resetHealingRoll()">🔄 Nueva tirada</button>
       </div>
@@ -1924,7 +1911,6 @@
       </div>
     </div>
 
-    <!-- PESTAÑA 5: SUPERVIVENCIA -->
     <div class="dice-tab-content" id="diceTab4">
       <div class="dice-container">
         <div class="d6 d6-red" id="diceSurvival" onclick="rollSurvivalDice()" title="Clic para tirar d6 de Supervivencia">-</div>
@@ -1935,7 +1921,6 @@
         <div class="dice-sub-status" id="survivalSubStatus" style="color: #cbd5e1;"></div>
       </div>
     </div>
-
   </div>
 
   <div id="floatingToolbar">
@@ -1966,7 +1951,6 @@
   </div>
 
   <div class="sheet-container">
-
     <div class="header-row" style="margin-bottom: 15px;">
       <div class="header-item" style="flex: 2;">
         <label>NOMBRE:</label>
@@ -1979,9 +1963,7 @@
     </div>
 
     <div class="sheet-grid">
-
       <div class="col">
-
         <div class="box">
           <div class="box-title">
             <span class="concept-title-left">
@@ -2130,11 +2112,9 @@
             </div>
           </div>
         </div>
-
       </div>
 
       <div class="col">
-
         <div class="box">
           <div class="box-title">EQUIPAMIENTO</div>
           <div class="table-container">
@@ -2335,16 +2315,13 @@
             </table>
           </div>
         </div>
-
       </div>
-
     </div>
 
     <div class="box" style="margin-top: 20px;">
       <div class="box-title">NOTAS DEL JUGADOR:</div>
       <div class="editable" contenteditable="true" id="notas_adicionales" placeholder="Anotaciones de la sesión, pistas, secretos, recordatorios..." style="min-height: 100px;"></div>
     </div>
-
   </div>
 
   <!-- BOTÓN FLOTANTE SIEMPRE VISIBLE PARA DESTACHAR TODO -->
@@ -2362,13 +2339,11 @@
     let lastRetoStatMod = 0;
     let selectedAsistenciaTarget = null;
 
-    // Variables de resultados y snapshots para congelar tiradas de daño y curación
     let lastDamageResults = null;
     let lastHealingResults = null;
     let snapshotDamageHealth = null;
     let snapshotHealingHealth = null;
 
-    // --- CONFIGURACIÓN Y ESTADO DE GOOGLE DRIVE (TMS PBTA / PJ & IMAGENES) ---
     const DRIVE_CONFIG = {
       clientId: '3720906139-udra1unbra3vjpuogv200hgipur8dcrv.apps.googleusercontent.com',
       rootFolderId: '',
@@ -2402,7 +2377,7 @@
 
     let pendingRenameDriveFile = null;
     let pendingDeleteDriveFile = null;
-    let driveExplorerMode = 'manage'; // 'manage' | 'images'
+    let driveExplorerMode = 'manage';
 
     let activeViewerState = {
       fileId: null,
@@ -2789,7 +2764,6 @@
       return res.json();
     }
 
-    // --- VISUALIZADOR COMPARTIDO (TMS PBTA / IMAGENES) ---
     function setViewerMetaText(text) {
       const metaEl = document.getElementById('sharedViewerMeta');
       if (metaEl) metaEl.textContent = text;
@@ -3294,10 +3268,7 @@
       }
 
       closeDriveRenameModal();
-
-      if (finalName === fileName) {
-        return;
-      }
+      if (finalName === fileName) return;
 
       try {
         setDriveStatus('syncing', 'Renombrando en Drive...', `${fileName} → ${finalName}`);
@@ -3375,11 +3346,7 @@
             clearTimeout(driveAutoSaveTimer);
             driveAutoSaveTimer = null;
           }
-          linkedDriveFile = {
-            fileId: null,
-            fileName: null,
-            autoSync: false
-          };
+          linkedDriveFile = { fileId: null, fileName: null, autoSync: false };
           saveDriveLinkMeta();
         }
 
@@ -3453,9 +3420,7 @@
                 const blob = await imgRes.blob();
                 const thumbUrl = URL.createObjectURL(blob);
                 viewerThumbObjectUrls.push(thumbUrl);
-                if (thumbImg.isConnected) {
-                  thumbImg.src = thumbUrl;
-                }
+                if (thumbImg.isConnected) thumbImg.src = thumbUrl;
               } catch (e) {}
             })();
 
@@ -3467,9 +3432,7 @@
 
             const metaDiv = document.createElement('div');
             metaDiv.className = 'drive-file-meta';
-            const fechaText = file.modifiedTime
-              ? new Date(file.modifiedTime).toLocaleString('es-ES')
-              : 'Sin fecha';
+            const fechaText = file.modifiedTime ? new Date(file.modifiedTime).toLocaleString('es-ES') : 'Sin fecha';
             metaDiv.textContent = `Actualizado: ${fechaText}`;
 
             infoDiv.appendChild(nameDiv);
@@ -3540,9 +3503,7 @@
 
           const metaDiv = document.createElement('div');
           metaDiv.className = 'drive-file-meta';
-          const fechaText = file.modifiedTime
-            ? new Date(file.modifiedTime).toLocaleString('es-ES')
-            : 'Sin fecha';
+          const fechaText = file.modifiedTime ? new Date(file.modifiedTime).toLocaleString('es-ES') : 'Sin fecha';
           metaDiv.textContent = `Actualizado: ${fechaText}`;
 
           infoDiv.appendChild(nameDiv);
@@ -3603,11 +3564,7 @@
 
         applyLoadedSheetObject(jsonData);
 
-        linkedDriveFile = {
-          fileId,
-          fileName: fileName || 'personaje.json',
-          autoSync: true
-        };
+        linkedDriveFile = { fileId, fileName: fileName || 'personaje.json', autoSync: true };
         saveDriveLinkMeta();
         closeDriveExplorer();
 
@@ -3648,41 +3605,25 @@
       }
     }
 
-    // --- NUEVA FICHA CON CONFIRMACIÓN FLOTANTE ---
     function openNewSheetConfirmModal() {
       const modal = document.getElementById('newSheetConfirmModal');
-      if (modal) {
-        modal.style.display = 'flex';
-      }
+      if (modal) modal.style.display = 'flex';
     }
 
     function closeNewSheetConfirmModal(event) {
       if (event) event.stopPropagation();
       const modal = document.getElementById('newSheetConfirmModal');
-      if (modal) {
-        modal.style.display = 'none';
-      }
+      if (modal) modal.style.display = 'none';
     }
 
     function confirmNewSheet() {
-      if (localAutoSaveTimer) {
-        clearTimeout(localAutoSaveTimer);
-        localAutoSaveTimer = null;
-      }
-      if (driveAutoSaveTimer) {
-        clearTimeout(driveAutoSaveTimer);
-        driveAutoSaveTimer = null;
-      }
+      if (localAutoSaveTimer) { clearTimeout(localAutoSaveTimer); localAutoSaveTimer = null; }
+      if (driveAutoSaveTimer) { clearTimeout(driveAutoSaveTimer); driveAutoSaveTimer = null; }
 
       isApplyingRemoteDriveData = true;
       try {
-        document.querySelectorAll('.editable').forEach(el => {
-          el.innerHTML = '';
-        });
-
-        document.querySelectorAll('.checkbox-square, .exp-check').forEach(check => {
-          check.classList.remove('checked');
-        });
+        document.querySelectorAll('.editable').forEach(el => { el.innerHTML = ''; });
+        document.querySelectorAll('.checkbox-square, .exp-check').forEach(check => { check.classList.remove('checked'); });
         ['exp_6', 'exp_7'].forEach(dashedId => {
           const el = document.getElementById(dashedId);
           if (el) el.classList.add('dashed');
@@ -3697,27 +3638,16 @@
         const portraitImg = document.getElementById('portraitImg');
         const portraitPlaceholder = document.getElementById('portraitPlaceholder');
         const portraitInput = document.getElementById('portraitInput');
-        if (portraitImg) {
-          portraitImg.src = '';
-          portraitImg.style.display = 'none';
-        }
-        if (portraitPlaceholder) {
-          portraitPlaceholder.style.display = 'block';
-        }
-        if (portraitInput) {
-          portraitInput.value = '';
-        }
+        if (portraitImg) { portraitImg.src = ''; portraitImg.style.display = 'none'; }
+        if (portraitPlaceholder) portraitPlaceholder.style.display = 'block';
+        if (portraitInput) portraitInput.value = '';
 
         const msgEl = document.getElementById('bienestarMsg');
         const heartsRow = document.getElementById('heartsRow');
         if (msgEl) msgEl.style.display = 'none';
         if (heartsRow) heartsRow.innerHTML = '';
 
-        linkedDriveFile = {
-          fileId: null,
-          fileName: null,
-          autoSync: false
-        };
+        linkedDriveFile = { fileId: null, fileName: null, autoSync: false };
         saveDriveLinkMeta();
 
         writeLocalSheetStorage();
@@ -3734,7 +3664,6 @@
       closeNewSheetConfirmModal();
     }
 
-    // --- RANDOMIZADOR ABSURDO DE CONCEPTO (ESTILO HORA DE AVENTURAS / REGULAR SHOW / FANTASÍA / MITOLOGÍA / TERROR) ---
     const ABSURD_NOUNS = [
       "Cíclope", "Minotauro", "Centauro", "Quimera", "Fénix", "Hidra",
       "Gárgola", "Mantícora", "Dríada", "Náyade", "Esfinge", "Pegaso",
@@ -3743,7 +3672,7 @@
       "Titán", "Hada", "Elfo", "Enano", "Dragón", "Cuervo",
       "Vampiro", "Fantasma", "Zombi", "Licántropo", "Banshee", "Aparición",
       "Liche", "Gólem", "Mimético", "Espectro", "Sombra", "Duende",
-      "Trasgo", "Orco", "Goblin", "Ogro", "Trol", "Homúnculo", "Espectro", "Ángel", "Demonio", "Diablo", "Genio"
+      "Trasgo", "Orco", "Goblin", "Ogro", "Trol", "Homúnculo", "Espectro", "Ángel", "Demonio", "Diablo", "Genio",
       "Esqueleto", "Murciélago", "Escorpión", "Polilla", "Cucaracha", "Serpiente",
       "Elemental de fuego", "Elemental de agua", "Elemental de tierra", "Elemental de aire",
       "Elemental de hielo", "Elemental de rayo", "Elemental de magma", "Elemental de lava",
@@ -3913,47 +3842,31 @@
       const statusEl = document.getElementById('geminiOverlayStatus');
       const textareaEl = document.getElementById('geminiPromptTextarea');
 
-      if (textareaEl) {
-        textareaEl.value = geminiPrompt;
-      }
-
+      if (textareaEl) textareaEl.value = geminiPrompt;
       const copied = await copyTextToClipboard(geminiPrompt);
 
       if (statusEl) {
-        if (copied) {
-          statusEl.innerHTML =
-            '✅ <strong>Prompt copiado al portapapeles.</strong> Este es el prompt que hay que pegar en Gemini. ' +
-            'Como no se pega automáticamente en una nueva conversación, pégalo a mano con <strong>Ctrl+V</strong> (o <strong>Cmd+V</strong>).';
-        } else {
-          statusEl.innerHTML =
-            '⚠️ <strong>Este es el prompt que hay que pegar en Gemini.</strong> Cópialo y, como no se pega automáticamente en una nueva conversación, pégalo a mano con <strong>Ctrl+V</strong> (o <strong>Cmd+V</strong>).';
-        }
+        statusEl.innerHTML = copied
+          ? '✅ <strong>Prompt copiado al portapapeles.</strong> Este es el prompt que hay que pegar en Gemini. Como no se pega automáticamente en una nueva conversación, pégalo a mano con <strong>Ctrl+V</strong> (o <strong>Cmd+V</strong>).'
+          : '⚠️ <strong>Este es el prompt que hay que pegar en Gemini.</strong> Cópialo y, como no se pega automáticamente en una nueva conversación, pégalo a mano con <strong>Ctrl+V</strong> (o <strong>Cmd+V</strong>).';
       }
 
-      if (overlayEl) {
-        overlayEl.style.display = 'flex';
-      }
+      if (overlayEl) overlayEl.style.display = 'flex';
     }
 
     async function generateImageInGemini() {
-      if (!currentGeneratedConcept) {
-        generateRandomConcept();
-      }
+      if (!currentGeneratedConcept) generateRandomConcept();
       await openGeminiPromptWithText(currentGeneratedConcept);
     }
 
     async function generateConceptImageInGemini() {
       const conceptoEl = document.getElementById('concepto');
       const typedConcept = conceptoEl ? (conceptoEl.innerText || '').trim() : '';
-
       let targetConcept = typedConcept;
       if (!targetConcept) {
-        if (!currentGeneratedConcept) {
-          generateRandomConcept();
-        }
+        if (!currentGeneratedConcept) generateRandomConcept();
         targetConcept = currentGeneratedConcept;
       }
-
       await openGeminiPromptWithText(targetConcept);
     }
 
@@ -3978,9 +3891,7 @@
     function closeGeminiPromptOverlay(event) {
       if (event) event.stopPropagation();
       const overlayEl = document.getElementById('geminiPromptOverlay');
-      if (overlayEl) {
-        overlayEl.style.display = 'none';
-      }
+      if (overlayEl) overlayEl.style.display = 'none';
     }
 
     function generateRandomConcept() {
@@ -4019,9 +3930,7 @@
     }
 
     function useGeneratedConcept() {
-      if (!currentGeneratedConcept) {
-        generateRandomConcept();
-      }
+      if (!currentGeneratedConcept) generateRandomConcept();
       const conceptoEl = document.getElementById('concepto');
       if (conceptoEl) {
         conceptoEl.innerText = currentGeneratedConcept;
@@ -4030,7 +3939,6 @@
       }
     }
 
-    // --- LÓGICA DE DADOS Y ARRASTRE MULTI-ELEMENTO ---
     function toggleDiceWidget() {
       const launcher = document.getElementById('floatingDiceLauncher');
       if (launcher.dataset.moved === "true") {
@@ -4064,14 +3972,8 @@
       closeAsistenciaSubModal();
       const tabs = document.querySelectorAll('.dice-tab');
       const contents = document.querySelectorAll('.dice-tab-content');
-      tabs.forEach((t, i) => {
-        if(i === tabIndex) t.classList.add('active');
-        else t.classList.remove('active');
-      });
-      contents.forEach((c, i) => {
-        if(i === tabIndex) c.classList.add('active');
-        else c.classList.remove('active');
-      });
+      tabs.forEach((t, i) => t.classList.toggle('active', i === tabIndex));
+      contents.forEach((c, i) => c.classList.toggle('active', i === tabIndex));
 
       if (tabIndex === 0) resetRetoTabState();
       if (tabIndex === 1) resetSingleTabState();
@@ -4097,15 +3999,9 @@
       const extraEl = document.getElementById('retoExtraInfo');
 
       if (whiteEl) whiteEl.innerText = '-';
-      if (blackEl) {
-        blackEl.className = 'd6 d6-black';
-        blackEl.innerText = '-';
-      }
+      if (blackEl) { blackEl.className = 'd6 d6-black'; blackEl.innerText = '-'; }
       if (adjustBtns) adjustBtns.style.display = 'none';
-      if (titleEl) {
-        titleEl.innerText = 'Suma: -';
-        titleEl.style.color = '#94a3b8';
-      }
+      if (titleEl) { titleEl.innerText = 'Suma: -'; titleEl.style.color = '#94a3b8'; }
       if (subEl) subEl.innerText = '';
       if (extraEl) extraEl.innerText = '';
     }
@@ -4115,10 +4011,7 @@
       const titleEl = document.getElementById('singleResultTitle');
       const modEl = document.getElementById('singleModStatus');
       if (diceEl) diceEl.innerText = '-';
-      if (titleEl) {
-        titleEl.innerText = 'Resultado: -';
-        titleEl.style.color = '#38bdf8';
-      }
+      if (titleEl) { titleEl.innerText = 'Resultado: -'; titleEl.style.color = '#38bdf8'; }
       if (modEl) modEl.innerText = '';
     }
 
@@ -4127,20 +4020,12 @@
       const titleEl = document.getElementById('survivalResultTitle');
       const subEl = document.getElementById('survivalSubStatus');
       if (diceEl) diceEl.innerText = '-';
-      if (titleEl) {
-        titleEl.innerText = 'Supervivencia: -';
-        titleEl.style.color = '#94a3b8';
-      }
+      if (titleEl) { titleEl.innerText = 'Supervivencia: -'; titleEl.style.color = '#94a3b8'; }
       if (subEl) subEl.innerText = '';
     }
 
     function getSheetStatModifier(statKey) {
-      const fieldIdByStat = {
-        REN: 'stat_rendimiento',
-        INT: 'stat_intelecto',
-        VIN: 'stat_vinculo'
-      };
-
+      const fieldIdByStat = { REN: 'stat_rendimiento', INT: 'stat_intelecto', VIN: 'stat_vinculo' };
       const targetId = fieldIdByStat[statKey];
       if (!targetId) return 0;
 
@@ -4164,13 +4049,10 @@
 
       const cleaned = String(rawText).trim().replace(',', '.');
       if (!cleaned) return 0;
-
       const match = cleaned.match(/^[+-]?\d+(\.\d+)?/);
       if (!match) return 0;
-
       const num = parseFloat(match[0]);
-      if (isNaN(num) || num === 0) return 0;
-      return num;
+      return (isNaN(num) || num === 0) ? 0 : num;
     }
 
     function rollRetoWithStat(statKey = null) {
@@ -4181,7 +4063,6 @@
 
       const blackDiceEl = document.getElementById('diceBlack');
       blackDiceEl.className = "d6 d6-black";
-
       document.getElementById('diceWhite').innerText = lastWhiteVal;
       blackDiceEl.innerText = lastBlackVal;
 
@@ -4196,9 +4077,7 @@
       evaluateRetoResult();
     }
 
-    function rollRetoDice() {
-      rollRetoWithStat(null);
-    }
+    function rollRetoDice() { rollRetoWithStat(null); }
 
     function modifyRetoSum(amount) {
       if (lastWhiteVal === null || lastBlackVal === null) return;
@@ -4206,7 +4085,6 @@
       evaluateRetoResult();
     }
 
-    // Control de Sub-ventana de Asistencia
     function openAsistenciaSubModal() {
       selectedAsistenciaTarget = null;
       document.getElementById('asistenciaDiceChoice').style.display = 'flex';
@@ -4264,7 +4142,6 @@
       if (currentRetoSum >= 7) {
         titleEl.innerText = "ÉXITO (" + currentRetoSum + ")";
         titleEl.style.color = "#22c55e";
-
         if (currentRetoSum >= 10) {
           extraEl.innerText = "+1 etiqueta o +1 frag. XP";
           extraEl.style.color = "#22c55e";
@@ -4274,7 +4151,6 @@
       } else {
         titleEl.innerText = "FRACASO (" + currentRetoSum + ")";
         titleEl.style.color = "#ef4444";
-
         if (currentRetoSum <= 3) {
           extraEl.innerText = "+1 marca de Amenaza";
           extraEl.style.color = "#ef4444";
@@ -4342,7 +4218,6 @@
       }
     }
 
-    // --- LÓGICA DE DAÑO, CURACIÓN Y BIENESTAR CON SNAPSHOTS ---
     function updateHeartsDisplay(skipSnapshotReset = false) {
       const maxEl = document.getElementById('max_bienestar');
       const msgEl = document.getElementById('bienestarMsg');
@@ -4363,10 +4238,7 @@
       }
 
       msgEl.style.display = 'none';
-
-      if (healthLevel > maxVal) {
-        healthLevel = maxVal;
-      }
+      if (healthLevel > maxVal) healthLevel = maxVal;
 
       heartsRow.innerHTML = '';
       for (let i = 1; i <= Math.min(maxVal, 10); i++) {
@@ -4405,20 +4277,13 @@
     function toggleHeart(index) {
       const maxEl = document.getElementById('max_bienestar');
       const maxVal = parseInt(maxEl ? maxEl.textContent.trim() : '');
-      if (isNaN(maxVal) || maxVal <= 0) return;
+      if (isNaN(maxVal) || maxVal <= 0 || index > maxVal) return;
 
-      if (index > maxVal) return;
-
-      if (healthLevel === index) {
-        setHealthLevel(index - 1);
-      } else {
-        setHealthLevel(index);
-      }
+      if (healthLevel === index) setHealthLevel(index - 1);
+      else setHealthLevel(index);
     }
 
-    function updateDamageDiceDisplay() {
-      renderDamageDice();
-    }
+    function updateDamageDiceDisplay() { renderDamageDice(); }
 
     function renderDamageDice() {
       const container = document.getElementById('damageDiceContainer');
@@ -4426,12 +4291,10 @@
       const maxEl = document.getElementById('max_bienestar');
       const maxVal = maxEl ? maxEl.textContent.trim() : '-';
       if (maxInd) maxInd.innerText = `MAX: ${maxVal}`;
-
       if (!container) return;
       container.innerHTML = '';
 
       const effectiveHealth = (snapshotDamageHealth !== null) ? snapshotDamageHealth : healthLevel;
-
       if (effectiveHealth <= 0) {
         container.innerHTML = '<div style="font-family: \'Cinzel\', serif; font-weight: 700; font-size: 1.2rem; color: var(--danger);">K.O.</div>';
         return;
@@ -4471,20 +4334,15 @@
         subEl.innerText = "Indica un máximo de salud";
         return;
       }
-
       if (healthLevel <= 0) {
         titleEl.innerText = "K.O.";
         subEl.innerText = "";
         return;
       }
-
-      if (snapshotDamageHealth === null) {
-        snapshotDamageHealth = healthLevel;
-      }
+      if (snapshotDamageHealth === null) snapshotDamageHealth = healthLevel;
 
       let damageCount = 0;
       lastDamageResults = [];
-
       for (let i = 0; i < snapshotDamageHealth; i++) {
         const val = Math.floor(Math.random() * 6) + 1;
         const isHit = isLucky ? (val === 6) : (val >= 5);
@@ -4493,16 +4351,10 @@
       }
 
       renderDamageDice();
-
       titleEl.innerText = `Daño: ${damageCount}`;
       titleEl.style.color = damageCount > 0 ? '#ef4444' : '#22c55e';
-
-      if (damageCount === 0) {
-        subEl.innerText = "Ganas una etiqueta de estado perjudicial";
-        subEl.style.color = "#f59e0b";
-      } else {
-        subEl.innerText = "";
-      }
+      subEl.innerText = damageCount === 0 ? "Ganas una etiqueta de estado perjudicial" : "";
+      subEl.style.color = damageCount === 0 ? "#f59e0b" : "";
 
       if (damageCount > 0) {
         healthLevel = Math.max(0, healthLevel - damageCount);
@@ -4513,9 +4365,7 @@
       document.getElementById('damageNewRollBtnContainer').style.display = 'flex';
     }
 
-    function updateHealingDiceDisplay() {
-      renderHealingDice();
-    }
+    function updateHealingDiceDisplay() { renderHealingDice(); }
 
     function renderHealingDice() {
       const container = document.getElementById('healingDiceContainer');
@@ -4552,21 +4402,14 @@
         const d = document.createElement('div');
         d.className = 'd6';
         const res = lastHealingResults && lastHealingResults[i];
-        if (res) {
-          const isSuccess = res.isSuccess;
-          d.style.background = isSuccess ? '#22c55e' : '#dc2626';
-          d.style.color = 'white';
-          d.style.border = '1px solid ' + (isSuccess ? '#16a34a' : '#b91c1c');
-          d.innerText = res.val;
-        } else {
-          d.style.background = '#dc2626';
-          d.style.color = 'white';
-          d.style.border = '1px solid #b91c1c';
-          d.innerText = '-';
-        }
+        const isSuccess = res ? res.isSuccess : false;
+        d.style.background = isSuccess ? '#22c55e' : '#dc2626';
+        d.style.color = 'white';
+        d.style.border = '1px solid ' + (isSuccess ? '#16a34a' : '#b91c1c');
         d.style.width = '36px';
         d.style.height = '36px';
         d.style.fontSize = '1.2rem';
+        d.innerText = res ? res.val : '-';
         container.appendChild(d);
       }
     }
@@ -4587,7 +4430,6 @@
       const maxEl = document.getElementById('max_bienestar');
       const maxText = maxEl ? maxEl.textContent.trim() : '';
       const maxVal = parseInt(maxText);
-
       const titleEl = document.getElementById('healingResultTitle');
       const subEl = document.getElementById('healingSubStatus');
       const extraEl = document.getElementById('healingExtraInfo');
@@ -4599,10 +4441,7 @@
         return;
       }
 
-      if (snapshotHealingHealth === null) {
-        snapshotHealingHealth = healthLevel;
-      }
-
+      if (snapshotHealingHealth === null) snapshotHealingHealth = healthLevel;
       const diff = maxVal - snapshotHealingHealth;
       if (diff <= 0) {
         titleEl.innerText = "Salud al máximo";
@@ -4614,7 +4453,6 @@
       let recovered = 0;
       const threshold = isRest ? 4 : 5;
       lastHealingResults = [];
-
       for (let i = 0; i < diff; i++) {
         const val = Math.floor(Math.random() * 6) + 1;
         const isSuccess = val >= threshold;
@@ -4623,23 +4461,14 @@
       }
 
       renderHealingDice();
-
       titleEl.innerText = `+ ${recovered} de Bienestar`;
       titleEl.style.color = recovered > 0 ? '#22c55e' : '#f59e0b';
-
-      if (recovered === 0) {
-        subEl.innerText = "Ganas una etiqueta de estado beneficiosa";
-        subEl.style.color = "#38bdf8";
-      } else {
-        subEl.innerText = "";
-      }
-
-      if (isRest) {
-        extraEl.innerText = "Recuerda recuperar todas tus etiquetas y eliminar una etiqueta de estado al descansar. El Director pierde 1 Amenaza";
-        extraEl.style.color = "#cbd5e1";
-      } else {
-        extraEl.innerText = "";
-      }
+      subEl.innerText = recovered === 0 ? "Ganas una etiqueta de estado beneficiosa" : "";
+      subEl.style.color = recovered === 0 ? "#38bdf8" : "";
+      extraEl.innerText = isRest
+        ? "Recuerda recuperar todas tus etiquetas y eliminar una etiqueta de estado al descansar. El Director pierde 1 Amenaza"
+        : "";
+      extraEl.style.color = "#cbd5e1";
 
       if (recovered > 0) {
         healthLevel = Math.min(maxVal, healthLevel + recovered);
@@ -4650,7 +4479,6 @@
       document.getElementById('healingNewRollBtnContainer').style.display = 'flex';
     }
 
-    // --- ARRASTRE UNIVERSAL ROBUSTO (RATÓN Y TÁCTIL) ---
     function makeDraggable(el, handleEl) {
       let isPointerDown = false;
       let isDragging = false;
@@ -4670,7 +4498,6 @@
 
       function onMove(clientX, clientY) {
         if (!isPointerDown) return;
-
         const dx = Math.abs(clientX - initialX);
         const dy = Math.abs(clientY - initialY);
 
@@ -4693,33 +4520,17 @@
         setTimeout(() => { isDragging = false; }, 50);
       }
 
-      handleEl.addEventListener('mousedown', (e) => {
-        onStart(e.clientX, e.clientY, e.target);
-      });
-
-      document.addEventListener('mousemove', (e) => {
-        onMove(e.clientX, e.clientY);
-      });
-
-      document.addEventListener('mouseup', () => {
-        onEnd();
-      });
+      handleEl.addEventListener('mousedown', (e) => onStart(e.clientX, e.clientY, e.target));
+      document.addEventListener('mousemove', (e) => onMove(e.clientX, e.clientY));
+      document.addEventListener('mouseup', () => onEnd());
 
       handleEl.addEventListener('touchstart', (e) => {
-        if (e.touches.length === 1) {
-          onStart(e.touches[0].clientX, e.touches[0].clientY, e.target);
-        }
+        if (e.touches.length === 1) onStart(e.touches[0].clientX, e.touches[0].clientY, e.target);
       }, { passive: true });
-
       document.addEventListener('touchmove', (e) => {
-        if (e.touches.length === 1) {
-          onMove(e.touches[0].clientX, e.touches[0].clientY);
-        }
+        if (e.touches.length === 1) onMove(e.touches[0].clientX, e.touches[0].clientY);
       }, { passive: true });
-
-      document.addEventListener('touchend', () => {
-        onEnd();
-      });
+      document.addEventListener('touchend', () => onEnd());
     }
 
     const launcher = document.getElementById('floatingDiceLauncher');
@@ -4740,13 +4551,11 @@
     window.addEventListener('storage', (ev) => {
       if (ev && ev.key === SHARED_VIEWER_STORAGE_KEY && ev.newValue) {
         try {
-          const parsed = JSON.parse(ev.newValue);
-          applySharedViewerState(parsed, false);
+          applySharedViewerState(JSON.parse(ev.newValue), false);
         } catch (e) {}
       }
     });
 
-    // --- SELECCIÓN Y EDICIÓN ---
     document.addEventListener('selectionchange', () => {
       const selection = window.getSelection();
       const toolbar = document.getElementById('floatingToolbar');
@@ -4754,15 +4563,12 @@
       if (!selection.isCollapsed && selection.toString().trim().length > 0) {
         const range = selection.getRangeAt(0);
         const rect = range.getBoundingClientRect();
-
         toolbar.style.display = 'flex';
         toolbar.style.top = `${rect.top + window.scrollY - 38}px`;
         toolbar.style.left = `${rect.left + window.scrollX + (rect.width / 2) - 50}px`;
       } else {
         setTimeout(() => {
-          if (window.getSelection().isCollapsed) {
-            toolbar.style.display = 'none';
-          }
+          if (window.getSelection().isCollapsed) toolbar.style.display = 'none';
         }, 150);
       }
     });
@@ -4776,38 +4582,27 @@
     function unwrapElement(el) {
       const parent = el.parentNode;
       if (!parent) return;
-      while (el.firstChild) {
-        parent.insertBefore(el.firstChild, el);
-      }
+      while (el.firstChild) parent.insertBefore(el.firstChild, el);
       parent.removeChild(el);
     }
 
     function unstrikeAllSheetText() {
       let cleanedCount = 0;
-
       document.querySelectorAll('.editable').forEach((editable) => {
-        // 1. Quitar etiquetas de tachado explícitas (<strike>, <s>, <del>)
         editable.querySelectorAll('strike, s, del').forEach((tag) => {
           unwrapElement(tag);
           cleanedCount++;
         });
-
-        // 2. Quitar text-decoration: line-through en estilos inline
         editable.querySelectorAll('[style]').forEach((node) => {
           const td = (node.style.textDecoration || node.style.textDecorationLine || '').toLowerCase();
           if (td.includes('line-through')) {
             node.style.textDecoration = '';
             node.style.textDecorationLine = '';
-            if (!node.getAttribute('style') || !node.getAttribute('style').trim()) {
-              node.removeAttribute('style');
-            }
-            if (node.tagName === 'SPAN' && !node.attributes.length) {
-              unwrapElement(node);
-            }
+            if (!node.getAttribute('style') || !node.getAttribute('style').trim()) node.removeAttribute('style');
+            if (node.tagName === 'SPAN' && !node.attributes.length) unwrapElement(node);
             cleanedCount++;
           }
         });
-
         editable.normalize();
       });
 
@@ -4815,20 +4610,13 @@
       if (btn) {
         const originalText = btn.textContent;
         btn.textContent = cleanedCount > 0 ? `✓ Destachado (${cleanedCount})` : '✓ Sin tachados';
-        setTimeout(() => {
-          btn.textContent = originalText;
-        }, 1400);
+        setTimeout(() => { btn.textContent = originalText; }, 1400);
       }
-
-      if (cleanedCount > 0) {
-        autoSave();
-      }
+      if (cleanedCount > 0) autoSave();
     }
 
     function toggleCheck(el) {
-      if (el.classList.contains('dashed')) {
-        el.classList.remove('dashed');
-      }
+      if (el.classList.contains('dashed')) el.classList.remove('dashed');
       el.classList.toggle('checked');
       autoSave();
     }
@@ -4843,29 +4631,24 @@
           img.style.display = 'block';
           document.getElementById('portraitPlaceholder').style.display = 'none';
           autoSave();
-        }
+        };
         reader.readAsDataURL(file);
       }
     }
 
     function getStorage() {
       try {
-        if (window.parent && window.parent.localStorage) {
-          return window.parent.localStorage;
-        }
+        if (window.parent && window.parent.localStorage) return window.parent.localStorage;
       } catch(e) {}
       return window.localStorage;
     }
 
     function writeLocalSheetStorage() {
       const data = {};
-      const editables = document.querySelectorAll('.editable');
-      editables.forEach(el => {
+      document.querySelectorAll('.editable').forEach(el => {
         if (el.id) data[el.id] = el.innerHTML;
       });
-
-      const checks = document.querySelectorAll('.checkbox-square, .exp-check');
-      checks.forEach(check => {
+      document.querySelectorAll('.checkbox-square, .exp-check').forEach(check => {
         if (check.id) {
           data[check.id] = {
             checked: check.classList.contains('checked'),
@@ -4873,13 +4656,9 @@
           };
         }
       });
-
       data['healthLevel'] = healthLevel;
-
       const portraitImg = document.getElementById('portraitImg');
-      if (portraitImg.src && portraitImg.style.display !== 'none') {
-        data['portraitSrc'] = portraitImg.src;
-      }
+      if (portraitImg.src && portraitImg.style.display !== 'none') data['portraitSrc'] = portraitImg.src;
 
       try {
         getStorage().setItem('pbta_sheet_data_master_v5', JSON.stringify(data));
@@ -4890,9 +4669,7 @@
 
     function scheduleLocalAutoSave() {
       if (isApplyingRemoteDriveData) return;
-      if (localAutoSaveTimer) {
-        clearTimeout(localAutoSaveTimer);
-      }
+      if (localAutoSaveTimer) clearTimeout(localAutoSaveTimer);
       localAutoSaveTimer = setTimeout(() => {
         localAutoSaveTimer = null;
         writeLocalSheetStorage();
@@ -4910,7 +4687,6 @@
       if (!saved) return;
       try {
         const data = JSON.parse(saved);
-
         Object.keys(data).forEach(id => {
           const el = document.getElementById(id);
           if (el) {
@@ -4919,7 +4695,6 @@
             } else if (el.classList.contains('checkbox-square') || el.classList.contains('exp-check')) {
               if (data[id].checked) el.classList.add('checked');
               else el.classList.remove('checked');
-
               if (data[id].dashed !== undefined) {
                 if (data[id].dashed) el.classList.add('dashed');
                 else el.classList.remove('dashed');
@@ -4927,11 +4702,7 @@
             }
           }
         });
-
-        if (data.healthLevel !== undefined) {
-          healthLevel = data.healthLevel;
-        }
-
+        if (data.healthLevel !== undefined) healthLevel = data.healthLevel;
         if (data.portraitSrc) {
           const img = document.getElementById('portraitImg');
           img.src = data.portraitSrc;
@@ -4959,19 +4730,14 @@
       };
       el.addEventListener('input', handleEditableChange);
       el.addEventListener('blur', () => {
-        if (localAutoSaveTimer) {
-          clearTimeout(localAutoSaveTimer);
-          localAutoSaveTimer = null;
-        }
+        if (localAutoSaveTimer) { clearTimeout(localAutoSaveTimer); localAutoSaveTimer = null; }
         autoSave();
       });
     });
 
-    // --- GUARDAR JSON CON VENTANA NATIVA "GUARDAR COMO..." ---
     async function exportData() {
       writeLocalSheetStorage();
       const data = getStorage().getItem('pbta_sheet_data_master_v5');
-
       const tempDiv = document.createElement('div');
       tempDiv.innerHTML = document.getElementById('nombre').innerHTML;
       const nombreTexto = tempDiv.textContent || tempDiv.innerText || 'personaje';
@@ -4979,14 +4745,10 @@
 
       if ('showSaveFilePicker' in window) {
         try {
-          const opciones = {
+          const handle = await window.showSaveFilePicker({
             suggestedName: nombreSugerido,
-            types: [{
-              description: 'Archivo JSON de PbtA',
-              accept: { 'application/json': ['.json'] }
-            }]
-          };
-          const handle = await window.showSaveFilePicker(opciones);
+            types: [{ description: 'Archivo JSON de PbtA', accept: { 'application/json': ['.json'] } }]
+          });
           const writable = await handle.createWritable();
           await writable.write(data);
           await writable.close();
@@ -5032,67 +4794,43 @@
         <head>
           <meta charset="UTF-8">
           <title>${nombreTexto}</title>
-          <link rel="preconnect" href="https://fonts.googleapis.com">
-          <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
           <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
           <style>
-            :root {
-              --card-bg: #ffffff;
-              --border-color: #cbd5e1;
-              --accent-color: #1e293b;
-              --accent-light: #f8fafc;
-              --text-main: #0f172a;
-              --text-muted: #64748b;
-              --danger: #e11d48;
-              --radius: 6px;
-            }
+            :root { --border-color: #cbd5e1; --accent-color: #1e293b; --accent-light: #f8fafc; --text-main: #0f172a; --text-muted: #64748b; --danger: #e11d48; --radius: 6px; }
             * { box-sizing: border-box; margin: 0; padding: 0; }
             body { font-family: 'Inter', sans-serif; background: white; color: var(--text-main); padding: 20px; }
             .sheet-container { width: 100%; max-width: 1000px; margin: 0 auto; background: white; }
             .sheet-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
             .col { display: flex; flex-direction: column; gap: 16px; }
-            .box { border: 1.5px solid var(--border-color); border-radius: var(--radius); background: #fff; padding: 8px 12px; position: relative; }
-            .box-title { font-family: 'Cinzel', serif; font-size: 0.85rem; font-weight: 700; letter-spacing: 0.05em; color: var(--accent-color); text-transform: uppercase; margin-bottom: 6px; display: flex; justify-content: space-between; align-items: center; }
+            .box { border: 1.5px solid var(--border-color); border-radius: var(--radius); background: #fff; padding: 8px 12px; }
+            .box-title { font-family: 'Cinzel', serif; font-size: 0.85rem; font-weight: 700; color: var(--accent-color); text-transform: uppercase; margin-bottom: 6px; display: flex; justify-content: space-between; align-items: center; }
             .concept-random-btn, .concept-sheet-actions { display: none; }
-            .editable { width: 100%; min-height: 24px; font-family: 'Inter', sans-serif; font-size: 0.9rem; color: var(--text-main); background: transparent; word-break: break-word; padding: 2px 4px; border: none; }
+            .editable { width: 100%; min-height: 24px; font-size: 0.9rem; padding: 2px 4px; word-break: break-word; }
             .header-row { display: flex; gap: 15px; align-items: flex-end; margin-bottom: 15px; }
-            .header-item { flex: 1; min-width: 180px; border-bottom: 2px solid var(--accent-color); padding-bottom: 2px; }
+            .header-item { flex: 1; border-bottom: 2px solid var(--accent-color); padding-bottom: 2px; }
             .header-item label { font-family: 'Cinzel', serif; font-weight: 700; font-size: 0.8rem; color: var(--accent-color); display: block; }
-            .portrait-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; align-items: start; }
-            .portrait-area { border: 2px dashed var(--border-color); border-radius: var(--radius); display: flex; align-items: center; justify-content: center; overflow: hidden; background: var(--accent-light); padding: 4px; }
-            .portrait-area img { width: 100%; height: auto; max-height: 300px; object-fit: contain; display: block; border-radius: 3px; }
+            .portrait-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+            .portrait-area { border: 2px dashed var(--border-color); border-radius: var(--radius); display: flex; align-items: center; justify-content: center; background: var(--accent-light); padding: 4px; }
+            .portrait-area img { width: 100%; max-height: 300px; object-fit: contain; display: block; }
             .portrait-placeholder { display: none; }
             .tags-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
-            .tag-input { border: 1px solid var(--border-color); border-radius: 4px; padding: 4px 6px; font-size: 0.82rem; background: #fafafa; text-align: center; min-height: 28px; }
-            .flujo-box { background: #fafafa; }
-            .flujo-note { font-size: 0.7rem; color: var(--text-muted); margin-top: 6px; text-align: right; font-style: italic; }
+            .tag-input { border: 1px solid var(--border-color); border-radius: 4px; padding: 4px 6px; font-size: 0.82rem; text-align: center; }
             .stats-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
             .stat-box { border: 1.5px solid var(--border-color); border-radius: var(--radius); padding: 6px; text-align: center; }
-            .stat-title { font-family: 'Cinzel', serif; font-size: 0.7rem; font-weight: 700; margin-bottom: 4px; color: var(--accent-color); }
-            .bienestar-container { display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 8px 0; }
-            .bienestar-top-row { display: flex; flex-direction: row; align-items: center; justify-content: center; gap: 15px; width: 100%; }
+            .stat-title { font-family: 'Cinzel', serif; font-size: 0.7rem; font-weight: 700; color: var(--accent-color); }
             .hearts-row { display: flex; gap: 6px; justify-content: center; }
-            .heart-btn { background: none; border: none; font-size: 1.5rem; color: #cbd5e1; padding: 0; line-height: 1; }
+            .heart-btn { background: none; border: none; font-size: 1.5rem; color: #cbd5e1; }
             .heart-btn.active { color: var(--danger); }
-            .checkbox-square { width: 16px; height: 16px; border: 1.5px solid var(--accent-color); display: flex; align-items: center; justify-content: center; background: #fff; border-radius: 2px; }
-            .checkbox-square.checked::after { content: "✔"; font-size: 11px; color: var(--accent-color); }
-            .table-container { width: 100%; overflow-x: auto; }
             .table-custom { width: 100%; border-collapse: collapse; font-size: 0.8rem; }
-            .table-custom th { font-family: 'Cinzel', serif; text-align: left; font-size: 0.7rem; padding: 4px; border-bottom: 1px solid var(--border-color); color: var(--accent-color); }
-            .table-custom td { padding: 3px 2px; border-bottom: 1px solid #f1f5f9; }
-            .check-cell { width: 24px; text-align: center; }
+            .table-custom th, .table-custom td { padding: 3px 4px; border-bottom: 1px solid #e2e8f0; }
             .flex-row-boxes { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 8px; }
-            .exp-boxes { display: flex; gap: 4px; align-items: center; justify-content: center; }
-            .exp-check { width: 16px; height: 16px; border: 1.5px solid var(--accent-color); display: flex; align-items: center; justify-content: center; border-radius: 2px; }
-            .exp-check.dashed { border-style: dashed; }
-            .exp-check.checked::after { content: "■"; font-size: 10px; color: var(--accent-color); }
+            .exp-boxes { display: flex; gap: 4px; justify-content: center; }
+            .exp-check, .checkbox-square { width: 16px; height: 16px; border: 1.5px solid var(--accent-color); display: inline-flex; align-items: center; justify-content: center; }
+            .exp-check.checked::after { content: "■"; font-size: 10px; }
+            .checkbox-square.checked::after { content: "✔"; font-size: 11px; }
           </style>
         </head>
-        <body>
-          <div class="sheet-container">
-            ${sheetContainer}
-          </div>
-        </body>
+        <body><div class="sheet-container">${sheetContainer}</div></body>
         </html>
       `;
 
@@ -5102,10 +4840,7 @@
           printWindow.document.write(printHtml);
           printWindow.document.close();
           printWindow.focus();
-          setTimeout(() => {
-            printWindow.print();
-            printWindow.close();
-          }, 300);
+          setTimeout(() => { printWindow.print(); printWindow.close(); }, 300);
         } else {
           window.print();
         }
@@ -5126,9 +4861,7 @@
           updatedBy: localViewer.updatedBy || null
         };
         const nameEl = document.getElementById('sharedViewerFileName');
-        if (nameEl && activeViewerState.fileName) {
-          nameEl.textContent = activeViewerState.fileName;
-        }
+        if (nameEl && activeViewerState.fileName) nameEl.textContent = activeViewerState.fileName;
         setViewerMetaText('Listo para cargar al abrir el visualizador');
       }
     }
