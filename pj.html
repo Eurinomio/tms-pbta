@@ -124,6 +124,15 @@
       background: #b45309;
     }
 
+    #btnUnstrikeAll {
+      position: fixed;
+      bottom: 20px;
+      right: 25px;
+      z-index: 999;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.25);
+      border: 1.5px solid #fef3c7;
+    }
+
     button.btn-new-sheet {
       background: #dc2626;
     }
@@ -1453,7 +1462,7 @@
 
     @media print {
       body { background: white; padding: 0; }
-      .action-bar, #floatingToolbar, #floatingDiceLauncher, #diceWidgetModal, #conceptRandomizerModal, #geminiPromptOverlay, #driveExplorerModal, #sharedImageViewerModal, #newSheetConfirmModal, #driveDeleteConfirmModal, #driveRenameModal, .concept-random-btn, .concept-sheet-actions { display: none !important; }
+      .action-bar, #floatingToolbar, #floatingDiceLauncher, #diceWidgetModal, #conceptRandomizerModal, #geminiPromptOverlay, #driveExplorerModal, #sharedImageViewerModal, #newSheetConfirmModal, #driveDeleteConfirmModal, #driveRenameModal, #btnUnstrikeAll, .concept-random-btn, .concept-sheet-actions { display: none !important; }
       .sheet-container { box-shadow: none; border: none; width: 100%; max-width: 100%; padding: 0; }
       .editable:focus { background: transparent; border-color: transparent; }
     }
@@ -1943,7 +1952,6 @@
     </div>
     <div class="btn-group">
       <button type="button" class="btn-image-viewer" onclick="toggleSharedImageViewer(event)">🖼️ Mostrar imagen</button>
-      <button type="button" class="btn-unstrike" id="btnUnstrikeAll" onclick="unstrikeAllSheetText()" title="Quita el tachado de todas las etiquetas y palabras de la ficha">↺ Destachar todo</button>
       <button type="button" class="btn-new-sheet" onclick="openNewSheetConfirmModal()">🆕 Nueva ficha</button>
       <button type="button" class="btn-drive-save" onclick="savePjToDrive()">☁️ Guardar online</button>
       <button type="button" class="btn-drive-load" onclick="openPjDriveExplorer('manage')">📥 Cargar / Gestionar fichas</button>
@@ -2338,6 +2346,9 @@
     </div>
 
   </div>
+
+  <!-- BOTÓN FLOTANTE SIEMPRE VISIBLE PARA DESTACHAR TODO -->
+  <button type="button" class="btn-unstrike" id="btnUnstrikeAll" onclick="unstrikeAllSheetText()" title="Quita el tachado de todas las etiquetas y palabras de la ficha">↺ Destachar todo</button>
 
   <script src="https://accounts.google.com/gsi/client" async defer></script>
   <script>
