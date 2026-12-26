@@ -116,6 +116,14 @@
       transform: translateY(-1px);
     }
 
+    button.btn-unstrike {
+      background: #d97706;
+    }
+
+    button.btn-unstrike:hover {
+      background: #b45309;
+    }
+
     button.btn-new-sheet {
       background: #dc2626;
     }
@@ -713,7 +721,7 @@
       display: block;
     }
 
-    .editable strike, .editable s, .editable [style*="strike"] {
+    .editable strike, .editable s, .editable del, .editable [style*="strike"], .editable [style*="line-through"] {
       text-decoration: line-through;
       color: var(--text-muted);
     }
@@ -1645,7 +1653,6 @@
   })();
 </script>
 
-
   <!-- MODAL FLOTANTE DE CONFIRMACIÓN PARA NUEVA FICHA -->
   <div id="newSheetConfirmModal" onclick="closeNewSheetConfirmModal(event)">
     <div class="confirm-modal-card" onclick="event.stopPropagation()">
@@ -1936,6 +1943,7 @@
     </div>
     <div class="btn-group">
       <button type="button" class="btn-image-viewer" onclick="toggleSharedImageViewer(event)">🖼️ Mostrar imagen</button>
+      <button type="button" class="btn-unstrike" id="btnUnstrikeAll" onclick="unstrikeAllSheetText()" title="Quita el tachado de todas las etiquetas y palabras de la ficha">↺ Destachar todo</button>
       <button type="button" class="btn-new-sheet" onclick="openNewSheetConfirmModal()">🆕 Nueva ficha</button>
       <button type="button" class="btn-drive-save" onclick="savePjToDrive()">☁️ Guardar online</button>
       <button type="button" class="btn-drive-load" onclick="openPjDriveExplorer('manage')">📥 Cargar / Gestionar fichas</button>
@@ -3726,6 +3734,17 @@
       "Liche", "Gólem", "Mimético", "Espectro", "Sombra", "Duende",
       "Trasgo", "Orco", "Goblin", "Ogro", "Trol", "Homúnculo",
       "Esqueleto", "Murciélago", "Escorpión", "Polilla", "Cucaracha", "Serpiente",
+      "Elemental de fuego", "Elemental de agua", "Elemental de tierra", "Elemental de aire",
+      "Elemental de hielo", "Elemental de rayo", "Elemental de magma", "Elemental de lava",
+      "Elemental de vapor", "Elemental de humo", "Elemental de ceniza", "Elemental de barro",
+      "Elemental de arena", "Elemental de cristal", "Elemental de piedra", "Elemental de metal",
+      "Elemental de ácido", "Elemental de veneno", "Elemental de toxina", "Elemental de lejía",
+      "Elemental de ozono", "Elemental de nitrógeno", "Elemental de fósforo", "Elemental de azufre",
+      "Elemental de mercurio", "Elemental de cloro", "Elemental de amoníaco", "Elemental de petróleo",
+      "Elemental de brea", "Elemental de plasma", "Elemental de radiación", "Elemental de luz",
+      "Elemental de sombra", "Elemental de oscuridad", "Elemental de energía", "Elemental de electricidad",
+      "Elemental de magnetismo", "Elemental de sonido", "Elemental de gravedad", "Elemental de tiempo",
+      "Elemental de éter", "Elemental de vacío", "Elemental de antimateria", "Elemental de neón",
       "Flan humanoide", "Pudín humanoide", "Gelatina humanoide", "Taco humanoide",
       "Galleta humanoide", "Bizcocho humanoide", "Donut humanoide", "Croissant humanoide",
       "Helado humanoide", "Chicle humanoide", "Caramelo humanoide", "Calabaza humanoide",
@@ -4740,6 +4759,58 @@
       if (e) e.preventDefault();
       document.execCommand('strikethrough', false, null);
       autoSave();
+    }
+
+    function unwrapElement(el) {
+      const parent = el.parentNode;
+      if (!parent) return;
+      while (el.firstChild) {
+        parent.insertBefore(el.firstChild, el);
+      }
+      parent.removeChild(el);
+    }
+
+    function unstrikeAllSheetText() {
+      let cleanedCount = 0;
+
+      document.querySelectorAll('.editable').forEach((editable) => {
+        // 1. Quitar etiquetas de tachado explícitas (<strike>, <s>, <del>)
+        editable.querySelectorAll('strike, s, del').forEach((tag) => {
+          unwrapElement(tag);
+          cleanedCount++;
+        });
+
+        // 2. Quitar text-decoration: line-through en estilos inline
+        editable.querySelectorAll('[style]').forEach((node) => {
+          const td = (node.style.textDecoration || node.style.textDecorationLine || '').toLowerCase();
+          if (td.includes('line-through')) {
+            node.style.textDecoration = '';
+            node.style.textDecorationLine = '';
+            if (!node.getAttribute('style') || !node.getAttribute('style').trim()) {
+              node.removeAttribute('style');
+            }
+            if (node.tagName === 'SPAN' && !node.attributes.length) {
+              unwrapElement(node);
+            }
+            cleanedCount++;
+          }
+        });
+
+        editable.normalize();
+      });
+
+      const btn = document.getElementById('btnUnstrikeAll');
+      if (btn) {
+        const originalText = btn.textContent;
+        btn.textContent = cleanedCount > 0 ? `✓ Destachado (${cleanedCount})` : '✓ Sin tachados';
+        setTimeout(() => {
+          btn.textContent = originalText;
+        }, 1400);
+      }
+
+      if (cleanedCount > 0) {
+        autoSave();
+      }
     }
 
     function toggleCheck(el) {
