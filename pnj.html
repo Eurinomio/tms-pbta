@@ -160,6 +160,33 @@
       background: #dc2626;
     }
 
+    /* --- BOTÓN FIJO PARA DESTACHAR FICHAS EN PANTALLA --- */
+    .tms-fixed-unstrike-btn {
+      position: fixed;
+      bottom: 18px;
+      left: 18px;
+      z-index: 1600;
+      background: #0f172a;
+      color: #f8fafc;
+      border: 1.5px solid #38bdf8;
+      border-radius: 8px;
+      padding: 9px 14px;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.82rem;
+      font-weight: 700;
+      box-shadow: 0 10px 24px rgba(15, 23, 42, 0.35);
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      cursor: pointer;
+    }
+
+    .tms-fixed-unstrike-btn:hover {
+      background: #1e293b;
+      color: #38bdf8;
+      transform: translateY(-2px);
+    }
+
     /* --- MODALES FLOTANTES DE GESTIÓN DE DRIVE Y NUEVA FICHA --- */
     #newSheetConfirmModal,
     #driveExplorerModal,
@@ -543,7 +570,7 @@
       display: block;
     }
 
-    .editable strike, .editable s, .editable [style*="strike"] {
+    .editable strike, .editable s, .editable del, .editable [style*="strike"] {
       text-decoration: line-through;
       color: var(--text-muted);
     }
@@ -966,7 +993,7 @@
         background: white;
         padding: 0;
       }
-      .action-bar, #floatingToolbar, .gemini-btn, .help-btn, .modal-backdrop, #geminiPromptOverlay, .toast-msg, #newSheetConfirmModal, #driveExplorerModal, #driveRenameModal, #driveDeleteConfirmModal {
+      .action-bar, #floatingToolbar, .tms-fixed-unstrike-btn, .gemini-btn, .help-btn, .modal-backdrop, #geminiPromptOverlay, .toast-msg, #newSheetConfirmModal, #driveExplorerModal, #driveRenameModal, #driveDeleteConfirmModal {
         display: none !important;
       }
       .sheet-container {
@@ -1176,6 +1203,22 @@
     syncMobileMode();
   })();
 </script>
+
+  <!-- BARRA FLOTANTE DE TACHADO -->
+  <div id="floatingToolbar" role="toolbar" aria-label="Formato de texto">
+    <button type="button" onmousedown="toggleStrike(event)">Tachar</button>
+  </div>
+
+  <!-- BOTÓN FIJO PARA DESTACHAR FICHAS EN PANTALLA -->
+  <button
+    type="button"
+    id="fixedUnstrikeBtn"
+    class="tms-fixed-unstrike-btn"
+    onclick="unstrikeVisibleSheets()"
+    title="Quitar el tachado de todas las fichas visibles en pantalla"
+  >
+    ✂️ Destachar fichas
+  </button>
 
   <!-- VENTANA SUPERPUESTA PARA PEGAR EL PROMPT EN GEMINI -->
   <div id="geminiPromptOverlay" onclick="closeGeminiPromptOverlay(event)">
@@ -1528,7 +1571,7 @@
     let pendingRenameDriveFile = null;
     let pendingDeleteDriveFile = null;
 
-    // --- RANDOMIZADOR DE CONCEPTO DE PNJ (CUADRUPLICADO: 48 POR LISTA) ---
+    // --- RANDOMIZADOR DE CONCEPTO DE PNJ (INCLUYE ELEMENTALES) ---
     // Patrón: [Sustantivo] [Adjetivo no profesional] [Adjetivo profesional] que [Interacción con la historia]
     const PNJ_SUSTANTIVOS = [
       'Homúnculo',
@@ -1578,7 +1621,15 @@
       'Quimera de barro',
       'Vampiro',
       'Licántropo',
-      'Quimera de humo'
+      'Quimera de humo',
+      'Elemental de fuego',
+      'Elemental de agua',
+      'Elemental de tierra',
+      'Elemental de aire',
+      'Elemental de hielo',
+      'Elemental de rayo',
+      'Elemental de magma',
+      'Elemental de sombra'
     ];
 
     const PNJ_ADJ_NO_PROFESIONAL = [
@@ -1961,10 +2012,11 @@
       }
     }
 
-    // --- TACHADO FLOTANTE AL SELECCIONAR TEXTO ---
+    // --- TACHADO FLOTANTE Y DESTACHADO GLOBAL EN PANTALLA ---
     document.addEventListener('selectionchange', () => {
       const selection = window.getSelection();
       const toolbar = document.getElementById('floatingToolbar');
+      if (!toolbar) return;
 
       if (!selection.isCollapsed && selection.toString().trim().length > 0) {
         const range = selection.getRangeAt(0);
@@ -1986,6 +2038,50 @@
       if (e) e.preventDefault();
       document.execCommand('strikethrough', false, null);
       autoSave();
+    }
+
+    function isElementVisible(el) {
+      if (!el) return false;
+      const rect = el.getBoundingClientRect();
+      const style = window.getComputedStyle(el);
+      return style.display !== 'none' && style.visibility !== 'hidden' && (rect.width > 0 || rect.height > 0);
+    }
+
+    function unstrikeVisibleSheets() {
+      let removedCount = 0;
+      const targets = document.querySelectorAll('.sheet-container .editable, .editable');
+
+      targets.forEach(container => {
+        if (!isElementVisible(container)) return;
+
+        container.querySelectorAll('strike, s, del').forEach(tag => {
+          removedCount++;
+          const parent = tag.parentNode;
+          while (tag.firstChild) {
+            parent.insertBefore(tag.firstChild, tag);
+          }
+          parent.removeChild(tag);
+        });
+
+        container.querySelectorAll('[style]').forEach(el => {
+          const td = (el.style.textDecoration || el.style.textDecorationLine || '').toLowerCase();
+          if (td.includes('line-through')) {
+            removedCount++;
+            el.style.textDecoration = 'none';
+            el.style.textDecorationLine = 'none';
+            if (!el.getAttribute('style').trim()) {
+              el.removeAttribute('style');
+            }
+          }
+        });
+      });
+
+      if (removedCount > 0) {
+        autoSave();
+        showToast(`Se destacharon ${removedCount} marcas en las fichas visibles.`);
+      } else {
+        showToast('No había texto tachado en las fichas visibles.');
+      }
     }
 
     function updateHeartsDisplay() {
