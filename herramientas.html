@@ -265,6 +265,8 @@
     }
 
     .item-btn:hover { background: var(--accent-active); }
+    .item-btn.btn-clear-strike { background: #475569; }
+    .item-btn.btn-clear-strike:hover { background: #334155; }
     .item-btn.btn-drive { background: #0f766e; }
     .item-btn.btn-drive:hover { background: #115e59; }
     .item-btn.btn-save { background: #0284c7; }
@@ -1110,12 +1112,6 @@
       background: #dc2626;
       border-color: #fca5a5;
     }
-    .explorer-empty {
-      text-align: center;
-      padding: 24px 12px;
-      color: #94a3b8;
-      font-size: 0.84rem;
-    }
     .modal-box h3 { font-family: 'Cinzel', serif; color: #38bdf8; margin-bottom: 10px; font-size: 1rem; }
     .modal-box p { font-size: 0.85rem; color: #cbd5e1; margin-bottom: 15px; }
     .modal-box input {
@@ -1269,7 +1265,6 @@
     color: #38bdf8;
   }
 
-  /* Modo desplegable / pestaña activado en entorno móvil o pantalla estrecha */
   .tms-fixed-nav.is-mobile-env {
     flex-direction: column;
     align-items: stretch;
@@ -1444,7 +1439,6 @@
       <button class="dice-tab" onclick="switchDiceTab(4)">Tiradas curación</button>
     </div>
 
-    <!-- PESTAÑA 1: INTERFERENCIAS (2d4 con botones +1 individuales) -->
     <div class="dice-tab-content active" id="diceTab0">
       <div class="dice-container">
         <div class="d4-group">
@@ -1462,7 +1456,6 @@
       </div>
     </div>
 
-    <!-- PESTAÑA 2: TIRADA DE RETO -->
     <div class="dice-tab-content" id="diceTab1">
       <div class="dice-container">
         <div class="d6 d6-white" id="diceWhite" onclick="rollRetoDice()" title="Clic para tirar">-</div>
@@ -1486,7 +1479,6 @@
         <div class="dice-extra-info" id="retoExtraInfo"></div>
       </div>
 
-      <!-- SUB-VENTANA FLOTANTE DE ASISTENCIA INTERACTIVA -->
       <div id="asistenciaSubModal">
         <button class="asistencia-close-btn" onclick="closeAsistenciaSubModal()">✕</button>
         <div style="font-family: 'Cinzel', serif; font-size: 0.8rem; color: #38bdf8; font-weight: 700;" id="asistenciaPromptText">ELIGE EL DADO A SUSTITUIR:</div>
@@ -1502,10 +1494,8 @@
           <button class="roll-btn" style="background: #22c55e;" onclick="confirmAsistencia()">Confirmar Asistencia</button>
         </div>
       </div>
-
     </div>
 
-    <!-- PESTAÑA 3: TIRAR 1d4 -->
     <div class="dice-tab-content" id="diceTab2">
       <div class="dice-container">
         <div class="d4" id="d4Single" onclick="rollSingleD4()" title="Clic para tirar">-</div>
@@ -1516,18 +1506,15 @@
       </div>
     </div>
 
-    <!-- PESTAÑA 4: TIRADAS DE DAÑO -->
     <div class="dice-tab-content" id="diceTab3">
       <div id="damageMaxIndicator" style="font-size: 0.75rem; font-weight: 600; color: #38bdf8;">MAX: -</div>
       <div id="damageDiceContainer" class="dice-container"></div>
 
-      <!-- Botones de Acción Iniciales -->
       <div class="roll-btn-container" id="damageActionBtns">
         <button class="roll-btn" style="background: #ef4444;" onclick="rollDamage(false)">Daño desafortunado</button>
         <button class="roll-btn" style="background: #f59e0b;" onclick="rollDamage(true)">Daño afortunado</button>
       </div>
 
-      <!-- Botón Nueva Tirada (Sustituto) -->
       <div class="roll-btn-container" id="damageNewRollBtnContainer" style="display: none;">
         <button class="roll-btn" style="background: #0284c7;" onclick="resetDamageRoll()">🔄 Nueva tirada</button>
       </div>
@@ -1538,18 +1525,15 @@
       </div>
     </div>
 
-    <!-- PESTAÑA 5: TIRADAS DE CURACIÓN -->
     <div class="dice-tab-content" id="diceTab4">
       <div id="healingMaxIndicator" style="font-size: 0.75rem; font-weight: 600; color: #38bdf8;">MAX: -</div>
       <div id="healingDiceContainer" class="dice-container"></div>
 
-      <!-- Botones de Acción Iniciales -->
       <div class="roll-btn-container" id="healingActionBtns">
         <button class="roll-btn" style="background: #0d9488;" onclick="rollHealing(false)">Recuperación</button>
         <button class="roll-btn" style="background: #2563eb;" onclick="rollHealing(true)">Descanso</button>
       </div>
 
-      <!-- Botón Nueva Tirada (Sustituto) -->
       <div class="roll-btn-container" id="healingNewRollBtnContainer" style="display: none;">
         <button class="roll-btn" style="background: #0284c7;" onclick="resetHealingRoll()">🔄 Nueva tirada</button>
       </div>
@@ -1560,7 +1544,6 @@
         <div class="dice-extra-info" id="healingExtraInfo" style="color: #cbd5e1;"></div>
       </div>
     </div>
-
   </div>
 
   <!-- MODAL FLOTANTE DE CONFIRMACIÓN -->
@@ -1689,8 +1672,6 @@
 
     <!-- PANEL DE ESCENA (AMENAZA Y ETIQUETAS) -->
     <div class="scene-panel">
-
-      <!-- AMENAZA -->
       <div class="scene-box">
         <div class="scene-title">
           <span>⚡ AMENAZA DE ESCENA</span>
@@ -1711,7 +1692,6 @@
         </div>
       </div>
 
-      <!-- ETIQUETAS DE ESCENA -->
       <div class="scene-box">
         <div class="scene-title">ETIQUETAS DE ESCENA</div>
         <div class="scene-tags-grid">
@@ -1723,7 +1703,6 @@
           <div class="editable tag-input" contenteditable="true" id="escena_tag_6" oninput="saveSceneData()" placeholder="Etiqueta..."></div>
         </div>
       </div>
-
     </div>
 
     <!-- NOTAS DEL DIRECTOR -->
@@ -1751,6 +1730,7 @@
           </div>
         </div>
         <div class="item-drive-actions">
+          <button type="button" class="item-btn btn-clear-strike" id="btnClearStrikeSheet" onclick="clearStrikethroughInActiveSheet()" title="Quitar todo el tachado de la ficha activa"><s>S</s> Destachar todo</button>
           <button type="button" class="item-btn btn-new" onclick="requestNewActiveItem()">🆕 Nuevo</button>
           <button type="button" class="item-btn btn-save" onclick="saveActiveItemToGoogleDrive()">☁️ Guardar en Drive</button>
           <button type="button" class="item-btn btn-drive" id="btnExploreActiveCharDrive" onclick="openActiveCharDriveExplorer()">📥 Cargar / Gestionar</button>
@@ -1816,7 +1796,7 @@
     let snapshotDamageHealth = null;
     let snapshotHealingHealth = null;
 
-    // --- CONFIGURACIÓN Y ESTADO DE GOOGLE DRIVE (TMS PBTA / DIRECTOR, PJ, PNJ, MAPAS, IMAGENES) ---
+    // --- CONFIGURACIÓN Y ESTADO DE GOOGLE DRIVE ---
     const DRIVE_CONFIG = {
       clientId: '3720906139-udra1unbra3vjpuogv200hgipur8dcrv.apps.googleusercontent.com',
       rootFolderId: '',
@@ -1862,9 +1842,9 @@
     let isLoadingSharedImage = false;
     let sharedViewerChannel = null;
 
-    let currentExplorerScope = 'panel'; // 'panel' | 'pj' | 'pnj' | 'map' | 'images'
-    let pendingRenameTarget = null;     // { scope, fileId, currentName }
-    let pendingDeleteTarget = null;     // { scope, fileId, fileName }
+    let currentExplorerScope = 'panel';
+    let pendingRenameTarget = null;
+    let pendingDeleteTarget = null;
 
     function escapeHtmlAttr(str) {
       return String(str ?? '')
@@ -1884,6 +1864,69 @@
       window.__toastTimer = setTimeout(() => {
         toast.classList.remove('show');
       }, 3600);
+    }
+
+    // --- DESTACHAR TODO EN LA FICHA ACTIVA ---
+    function clearStrikethroughInActiveSheet() {
+      const container = document.getElementById('sheetDynamicContent');
+      if (!container || !activeId || !characters[activeId]) return;
+
+      let removedCount = 0;
+      const editables = container.querySelectorAll('.editable');
+
+      editables.forEach((ed) => {
+        let changedInField = false;
+
+        // 1. Etiquetas semánticas/antiguas de tachado
+        ed.querySelectorAll('s, strike, del').forEach((tag) => {
+          removedCount++;
+          changedInField = true;
+          const parent = tag.parentNode;
+          while (tag.firstChild) {
+            parent.insertBefore(tag.firstChild, tag);
+          }
+          parent.removeChild(tag);
+        });
+
+        // 2. Elementos con estilo inline line-through
+        ed.querySelectorAll('*').forEach((el) => {
+          const td = (el.style && (el.style.textDecoration || el.style.textDecorationLine || '')) || '';
+          const attrStyle = el.getAttribute('style') || '';
+          if (/line-through/i.test(td) || /line-through/i.test(attrStyle)) {
+            removedCount++;
+            changedInField = true;
+            if (el.style) {
+              el.style.textDecoration = 'none';
+              el.style.textDecorationLine = 'none';
+            }
+            if (el.tagName === 'SPAN' && (!el.getAttribute('class') || !el.getAttribute('class').trim())) {
+              const cleanedStyle = (el.getAttribute('style') || '')
+                .replace(/text-decoration(-line)?\s*:\s*[^;]+;?/gi, '')
+                .trim();
+              if (!cleanedStyle) {
+                const parent = el.parentNode;
+                while (el.firstChild) {
+                  parent.insertBefore(el.firstChild, el);
+                }
+                parent.removeChild(el);
+              } else {
+                el.setAttribute('style', cleanedStyle);
+              }
+            }
+          }
+        });
+
+        if (changedInField) {
+          ed.normalize();
+        }
+      });
+
+      if (removedCount > 0) {
+        autoSaveActive();
+        showToast(`Se destacharon ${removedCount} elemento(s) en la ficha activa.`);
+      } else {
+        showToast('No hay elementos tachados en la ficha activa.');
+      }
     }
 
     // --- VISUALIZADOR COMPARTIDO (TMS PBTA / IMAGENES) ---
@@ -3840,7 +3883,7 @@
       event.target.value = '';
     }
 
-    // --- INTEGRACIÓN GOOGLE DRIVE (TMS PBTA / DIRECTOR, PJ, PNJ, MAPAS, IMAGENES) ---
+    // --- INTEGRACIÓN GOOGLE DRIVE ---
     function loadGoogleIdentityScript() {
       return new Promise((resolve, reject) => {
         if (window.google && window.google.accounts && window.google.accounts.oauth2) {
@@ -4992,7 +5035,6 @@
         setViewerMetaText('Listo para cargar al abrir el visualizador');
       }
 
-      // Inicializar elementos arrastrables
       const launcher = document.getElementById('floatingDiceLauncher');
       const modalBox = document.getElementById('diceWidgetModal');
       const modalHeader = document.getElementById('diceModalHeader');
@@ -5008,4 +5050,3 @@
   </script>
 </body>
 </html>
-```[cite: 8, 9]
